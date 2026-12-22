@@ -15,15 +15,15 @@ FUENTE = RAIZ / "pies-de-foto.txt"
 DESTINO = Path(__file__).resolve().parent / "calendario.json"
 DIAS_ES = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 
-# Horas (Europe/Madrid) por público y día. Sin datos de la cuenta todavía: son estimaciones
-# para España. Quien entrena mira Instagram al salir de la clase de la tarde (21:30), el
-# sábado tras el open mat (13:00) y el domingo por la tarde (20:30). Quien dirige un gimnasio
-# da clase por la tarde: entre semana se le pilla a mediodía (14:00), el sábado a media mañana.
-# Cuando la cuenta pase de 100 seguidores, medir_audiencia.py da las horas reales.
+# Horas (Europe/Madrid) por público y día. Quien entrena mira Instagram al salir de la clase
+# de la tarde (21:30) y el domingo por la tarde (20:30). Quien dirige un gimnasio da clase por
+# la tarde: entre semana se le pilla a mediodía (14:00). El sábado, todos a las 19:00.
+# Contrastadas el 22-dic-2026 con «Momentos de más actividad» del panel de Instagram (156
+# seguidores): el sábado hay más gente activa de 18 a 21 h que por la mañana o a mediodía.
 HORAS = {
-    "alumno": ["21:30", "21:30", "21:30", "21:30", "21:30", "13:00", "20:30"],
-    "centro": ["14:00", "14:00", "14:00", "14:00", "14:00", "10:30", "20:30"],
-    "marca":  ["21:30", "21:30", "21:30", "21:30", "21:30", "13:00", "20:30"],
+    "alumno": ["21:30", "21:30", "21:30", "21:30", "21:30", "19:00", "20:30"],
+    "centro": ["14:00", "14:00", "14:00", "14:00", "14:00", "19:00", "20:30"],
+    "marca":  ["21:30", "21:30", "21:30", "21:30", "21:30", "19:00", "20:30"],
 }
 
 # El orden: primero qué es y cómo se entra; luego el día a día (clases y asistencia), el

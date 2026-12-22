@@ -27,11 +27,12 @@ ejecución, aunque sea al día siguiente. Ninguno se pierde.
 
 | Público | L-V | Sábado | Domingo |
 |---|---|---|---|
-| Quien entrena (`alumno`, `marca`) | 21:30 | 13:00 | 20:30 |
-| Quien dirige un centro (`centro`) | 14:00 | 10:30 | 20:30 |
+| Quien entrena (`alumno`, `marca`) | 21:30 | 19:00 | 20:30 |
+| Quien dirige un centro (`centro`) | 14:00 | 19:00 | 20:30 |
 
-Son estimaciones: Instagram no da las horas de actividad hasta ~100 seguidores. Entonces,
-`IG_ACCESS_TOKEN=… python3 automatizacion/medir_audiencia.py` las saca y se cambian en `HORAS`.
+Contrastadas el 22 de diciembre de 2026 con el panel de Instagram (Panel para profesionales >
+Insights > «Momentos de más actividad»), con 156 seguidores. Ese día la API (`medir_audiencia.py`)
+seguía devolviendo `online_followers` vacío: para revisarlas, mira el panel y cambia `HORAS`.
 
 ## 3. El orden
 
