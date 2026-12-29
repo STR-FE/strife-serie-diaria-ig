@@ -1,6 +1,5 @@
-# PAUSADO a proposito: no se publica nada hasta que la app este en la store.
-# Deshabilitado desde Actions (disabled_manually), no comentando el cron, para
-# que reactivarlo sea un boton: Actions > este workflow > Enable workflow.
+# EN MARCHA: publica solo, de verdad, lo que marque automatizacion/calendario.json en main.
+# Para parar la serie entera: Actions > este workflow > Disable workflow (y Enable para seguir).
 name: Publicar serie diaria en Instagram
 
 on:
@@ -17,12 +16,16 @@ on:
         description: "Ensayo sin publicar"
         type: boolean
         default: true
+      prueba:
+        description: "Prueba: crea en Instagram los contenedores de los id (separados por comas) y NO publica"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: publicar-instagram
+  group: publicar-instagram-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -35,19 +38,32 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Pruebas del calendario y del publicador (sin red)
+        if: inputs.prueba == true
+        run: cd automatizacion && python3 -m unittest -v
+
       - name: Publicar
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IMAGE_BASE_URL: ${{ secrets.IMAGE_BASE_URL }}
+          # En prueba, los ficheros se leen de la propia rama.
+          IMAGE_BASE_URL: ${{ inputs.prueba && format('https://raw.githubusercontent.com/{0}/{1}', github.repository, github.ref_name) || secrets.IMAGE_BASE_URL }}
+          ID: ${{ inputs.id }}
+          PRUEBA: ${{ inputs.prueba }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           cd automatizacion
-          python3 publicar.py \
-            ${{ inputs.id && format('--id {0}', inputs.id) || '' }} \
-            ${{ inputs.dry_run == true && '--dry-run' || '' }}
+          args=()
+          if [ -n "$ID" ]; then args+=(--id "$ID"); fi
+          if [ "$PRUEBA" = "true" ]; then
+            args+=(--prueba)
+          elif [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 publicar.py "${args[@]}"
 
       - name: Guardar el registro para no repetir publicacion
-        if: inputs.dry_run != true
+        if: inputs.dry_run != true && inputs.prueba != true && github.ref == 'refs/heads/main'
         run: |
           cd "$GITHUB_WORKSPACE"
           if [ -z "$(git status --porcelain -- automatizacion/registro.json)" ]; then
@@ -58,4 +74,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add automatizacion/registro.json
           git commit -m "registro: post publicado $(date -u +%Y-%m-%d)"
-          git push
+          # Si alguien ha subido algo a main mientras tanto, el registro se pone encima.
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
