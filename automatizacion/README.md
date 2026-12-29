@@ -23,7 +23,7 @@
   `instagram_business_basic` e `instagram_business_content_publish`.
 - Secretos del repositorio: `IG_USER_ID`, `IG_ACCESS_TOKEN` e `IMAGE_BASE_URL`. No se pegan en ningún otro sitio.
 - Instagram descarga los ficheros de una dirección pública: por eso están en este repositorio.
-- **Imágenes:** solo JPEG. En un carrusel se recortan a la proporción de la primera; aquí, 10 como mucho.
+- **Imágenes:** solo JPEG. En un carrusel se recortan a la proporción de la primera; 20 como mucho.
 - **Vídeos (reels):** MP4 con H.264, sonido AAC si lo lleva, el índice (`moov`) al principio y sin listas de edición, de 23 a
   60 imágenes por segundo, de 3 segundos a 15 minutos y 300 MB como mucho (GitHub no admite más de 100). La portada, JPEG de
   hasta 8 MB. No se puede poner música de la biblioteca de Instagram.

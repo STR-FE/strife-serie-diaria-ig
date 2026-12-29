@@ -20,7 +20,7 @@ CAMPANA = Path(__file__).resolve().parent / "campana-falta-uno.json"
 DESTINO = Path(__file__).resolve().parent / "calendario.json"
 REGISTRO = Path(__file__).resolve().parent / "registro.json"
 INICIO = "2026-10-06"
-MAX_CARRUSEL = 10
+MAX_CARRUSEL = 20  # lo que admite Instagram; probado con 11 el 29-dic-2026 (modo prueba)
 DIAS_ES = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 
 # Horas (Europe/Madrid) por público y día. Quien entrena mira Instagram al salir de la clase

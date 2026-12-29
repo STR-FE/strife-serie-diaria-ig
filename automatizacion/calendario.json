@@ -1245,8 +1245,23 @@
     "caption": "Dar clase es la parte buena. Lo de después, no tanto.\n\n¿A qué hora acabaste tú el viernes?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#mma #boxeo #artesmarciales"
   },
   {
-    "id": "el-lunes-vuelvo",
+    "id": "video-ratas",
     "orden": 67,
+    "fecha": "2027-01-17",
+    "dia_semana": "domingo",
+    "hora": "18:00",
+    "audiencia": "familias",
+    "tipo": "reel",
+    "archivos": [
+      "mp4/video-ratas.mp4"
+    ],
+    "portada": "mp4/video-ratas.jpg",
+    "caption": "Todos los gimnasios tienen un padre que «solo venía a traerlo».\n\nMándaselo.\n\nSTRIFE, la app para gimnasios de artes marciales. Las familias reservan la clase y firman los papeles desde el móvil, gratis.\n¿El tuyo aún no la tiene? Enséñasela al profe.\n\n#bjj #jiujitsu #artesmarciales",
+    "archivo": "mp4/video-ratas.mp4"
+  },
+  {
+    "id": "el-lunes-vuelvo",
+    "orden": 68,
     "fecha": "2027-01-18",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1261,7 +1276,7 @@
   },
   {
     "id": "un-martes",
-    "orden": 68,
+    "orden": 69,
     "fecha": "2027-01-19",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1275,7 +1290,7 @@
   },
   {
     "id": "hoy-hay-clase",
-    "orden": 69,
+    "orden": 70,
     "fecha": "2027-01-20",
     "dia_semana": "miercoles",
     "hora": "12:00",
@@ -1290,7 +1305,7 @@
   },
   {
     "id": "sales-de-trabajar",
-    "orden": 70,
+    "orden": 71,
     "fecha": "2027-01-21",
     "dia_semana": "jueves",
     "hora": "12:00",
@@ -1305,7 +1320,7 @@
   },
   {
     "id": "que-viernes",
-    "orden": 71,
+    "orden": 72,
     "fecha": "2027-01-22",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1320,7 +1335,7 @@
   },
   {
     "id": "cuando-me-toca",
-    "orden": 72,
+    "orden": 73,
     "fecha": "2027-01-23",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1334,7 +1349,7 @@
   },
   {
     "id": "sois-siete",
-    "orden": 73,
+    "orden": 74,
     "fecha": "2027-01-24",
     "dia_semana": "domingo",
     "hora": "18:00",
@@ -1348,7 +1363,7 @@
   },
   {
     "id": "se-busca",
-    "orden": 74,
+    "orden": 75,
     "fecha": "2027-01-25",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1363,7 +1378,7 @@
   },
   {
     "id": "video-audio",
-    "orden": 75,
+    "orden": 76,
     "fecha": "2027-01-26",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1378,7 +1393,7 @@
   },
   {
     "id": "vendo-kimono",
-    "orden": 76,
+    "orden": 77,
     "fecha": "2027-01-27",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1393,7 +1408,7 @@
   },
   {
     "id": "papel-higienico",
-    "orden": 77,
+    "orden": 78,
     "fecha": "2027-01-28",
     "dia_semana": "jueves",
     "hora": "12:00",
@@ -1408,7 +1423,7 @@
   },
   {
     "id": "la-tabla-mas-aburrida",
-    "orden": 78,
+    "orden": 79,
     "fecha": "2027-01-29",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1422,7 +1437,7 @@
   },
   {
     "id": "mas-o-menos",
-    "orden": 79,
+    "orden": 80,
     "fecha": "2027-01-30",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1437,7 +1452,7 @@
   },
   {
     "id": "la-lavadora",
-    "orden": 80,
+    "orden": 81,
     "fecha": "2027-01-31",
     "dia_semana": "domingo",
     "hora": "18:00",
@@ -1451,7 +1466,7 @@
   },
   {
     "id": "video-escribiendo",
-    "orden": 81,
+    "orden": 82,
     "fecha": "2027-02-01",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1466,7 +1481,7 @@
   },
   {
     "id": "no-quiero-ir",
-    "orden": 82,
+    "orden": 83,
     "fecha": "2027-02-02",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1480,7 +1495,7 @@
   },
   {
     "id": "lo-del-mes",
-    "orden": 83,
+    "orden": 84,
     "fecha": "2027-02-03",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1495,7 +1510,7 @@
   },
   {
     "id": "el-boli",
-    "orden": 84,
+    "orden": 85,
     "fecha": "2027-02-04",
     "dia_semana": "jueves",
     "hora": "12:00",
@@ -1510,7 +1525,7 @@
   },
   {
     "id": "la-chancla",
-    "orden": 85,
+    "orden": 86,
     "fecha": "2027-02-05",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1525,7 +1540,7 @@
   },
   {
     "id": "en-un-video",
-    "orden": 86,
+    "orden": 87,
     "fecha": "2027-02-06",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1539,7 +1554,7 @@
   },
   {
     "id": "leo-judo",
-    "orden": 87,
+    "orden": 88,
     "fecha": "2027-02-07",
     "dia_semana": "domingo",
     "hora": "18:00",
@@ -1553,7 +1568,7 @@
   },
   {
     "id": "todo-lo-que-dijo",
-    "orden": 88,
+    "orden": 89,
     "fecha": "2027-02-08",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1568,7 +1583,7 @@
   },
   {
     "id": "tatami-limpio",
-    "orden": 89,
+    "orden": 90,
     "fecha": "2027-02-09",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1583,7 +1598,7 @@
   },
   {
     "id": "siete-sergios",
-    "orden": 90,
+    "orden": 91,
     "fecha": "2027-02-10",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1598,7 +1613,7 @@
   },
   {
     "id": "tu-profe",
-    "orden": 91,
+    "orden": 92,
     "fecha": "2027-02-11",
     "dia_semana": "jueves",
     "hora": "21:00",
@@ -1612,7 +1627,7 @@
   },
   {
     "id": "primer-dia",
-    "orden": 92,
+    "orden": 93,
     "fecha": "2027-02-12",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1627,7 +1642,7 @@
   },
   {
     "id": "en-la-cabeza",
-    "orden": 93,
+    "orden": 94,
     "fecha": "2027-02-13",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1642,7 +1657,7 @@
   },
   {
     "id": "la-nevera",
-    "orden": 94,
+    "orden": 95,
     "fecha": "2027-02-14",
     "dia_semana": "domingo",
     "hora": "18:00",
@@ -1657,7 +1672,7 @@
   },
   {
     "id": "no-estaban",
-    "orden": 95,
+    "orden": 96,
     "fecha": "2027-02-15",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1673,7 +1688,7 @@
   },
   {
     "id": "tiene-llaves",
-    "orden": 96,
+    "orden": 97,
     "fecha": "2027-02-16",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1688,7 +1703,7 @@
   },
   {
     "id": "vino-una",
-    "orden": 97,
+    "orden": 98,
     "fecha": "2027-02-17",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1703,7 +1718,7 @@
   },
   {
     "id": "campeon",
-    "orden": 98,
+    "orden": 99,
     "fecha": "2027-02-18",
     "dia_semana": "jueves",
     "hora": "12:00",
@@ -1718,7 +1733,7 @@
   },
   {
     "id": "y-pablo",
-    "orden": 99,
+    "orden": 100,
     "fecha": "2027-02-19",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1733,7 +1748,7 @@
   },
   {
     "id": "soy-yo",
-    "orden": 100,
+    "orden": 101,
     "fecha": "2027-03-08",
     "dia_semana": "lunes",
     "hora": "12:00",
@@ -1746,8 +1761,31 @@
     "caption": "Pasa. La clase empieza en cinco minutos.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjjfemenino #bjj #artesmarciales"
   },
   {
+    "id": "papa-quiero",
+    "orden": 102,
+    "fecha": "2027-03-19",
+    "dia_semana": "viernes",
+    "hora": "21:00",
+    "audiencia": "familias",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/papa-quiero/01.jpg",
+      "jpg/papa-quiero/02.jpg",
+      "jpg/papa-quiero/03.jpg",
+      "jpg/papa-quiero/04.jpg",
+      "jpg/papa-quiero/05.jpg",
+      "jpg/papa-quiero/06.jpg",
+      "jpg/papa-quiero/07.jpg",
+      "jpg/papa-quiero/08.jpg",
+      "jpg/papa-quiero/09.jpg",
+      "jpg/papa-quiero/10.jpg",
+      "jpg/papa-quiero/11.jpg"
+    ],
+    "caption": "Feliz Día del Padre a los que solo venían a traerlo.\n\nMándaselo al tuyo.\n\nSTRIFE, la app para gimnasios de artes marciales. Las familias reservan la clase y firman los papeles desde el móvil, gratis.\n¿El tuyo aún no la tiene? Enséñasela al profe.\n\n#bjj #jiujitsu #diadelpadre"
+  },
+  {
     "id": "agosto",
-    "orden": 101,
+    "orden": 103,
     "fecha": "2027-06-14",
     "dia_semana": "lunes",
     "hora": "21:00",

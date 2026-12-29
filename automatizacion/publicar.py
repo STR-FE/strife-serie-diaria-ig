@@ -13,7 +13,8 @@ Las entradas con "parada": true se saltan.
 --prueba crea los contenedores en Instagram y espera a que esten listos, sin publicar nada (caducan
 solos a las 24 horas). En GitHub solo se publica desde main; en otra rama, solo --prueba o --dry-run.
 
-Lleva un registro para no publicar dos veces el mismo dia.
+Lleva un registro para no publicar dos veces el mismo dia. Y antes de publicar mira si el post ya esta
+en Instagram: si el registro no llego a guardarse, se apunta ahora y no sale repetido.
 
 Usa "Instagram API con Instagram Login": host graph.instagram.com, no requiere
 pagina de Facebook. Permisos: instagram_business_basic + instagram_business_content_publish.
@@ -94,7 +95,18 @@ def esperar(contenedor, token, etiqueta="contenedor", limite=100, cada=5):
     raise SystemExit(f"  el {etiqueta} no llego a FINISHED en {limite} segundos")
 
 
-def publicar(post, ensayo=False, prueba=False):
+def ya_en_instagram(post, ig_user, token):
+    """El id en Instagram si una de las ultimas publicaciones lleva este mismo texto; None si no."""
+    try:
+        ultimas = api("GET", f"{ig_user}/media", {"fields": "id,caption", "limit": 15, "access_token": token})
+    except SystemExit as e:  # sin poder mirar, manda el registro, como siempre
+        print(f"  aviso: no se pudo mirar si ya estaba en Instagram ({e})")
+        return None
+    texto = " ".join(post["caption"].split())
+    return next((m["id"] for m in ultimas.get("data", []) if " ".join((m.get("caption") or "").split()) == texto), None)
+
+
+def publicar(post, ensayo=False, prueba=False, repetir=False):
     if not (ensayo or prueba):
         comprobar_permiso()
     ig_user = os.environ.get("IG_USER_ID") or "me"
@@ -118,6 +130,11 @@ def publicar(post, ensayo=False, prueba=False):
     if ensayo:
         print("  [ensayo] no se publica nada")
         return None
+
+    repetida = None if repetir else ya_en_instagram(post, ig_user, token)
+    if repetida:
+        print(f"  ya estaba publicada en Instagram ({repetida}): no se repite")
+        return None if prueba else repetida
 
     if tipo == "carrusel":
         hijos = []
@@ -218,7 +235,7 @@ def main():
               f"(id {registro[clave]['post_id']}). Nada que hacer.")
         return 0
 
-    post_id = publicar(post, args.dry_run)
+    post_id = publicar(post, args.dry_run, repetir=args.force)
     if post_id:
         registro[clave] = {
             "fecha_programada": post["fecha"],

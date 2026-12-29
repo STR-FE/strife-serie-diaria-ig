@@ -53,7 +53,7 @@ class ConInstagramFalso(unittest.TestCase):
     """Sustituye la red: guarda cada peticion y contesta lo que contestaria Instagram."""
 
     def setUp(self):
-        self.peticiones, self.estados = [], []
+        self.peticiones, self.estados, self.en_instagram = [], [], []
         for p in (mock.patch.object(publicar.urllib.request, "urlopen", self.red),
                   mock.patch.object(publicar.time, "sleep"), mock.patch.object(publicar, "SOLO_PRUEBA", False),
                   contextlib.redirect_stdout(io.StringIO())):
@@ -63,6 +63,8 @@ class ConInstagramFalso(unittest.TestCase):
     def red(self, peticion, timeout):
         datos = dict(publicar.urllib.parse.parse_qsl((peticion.data or b"").decode()))
         self.peticiones.append((peticion.get_method(), peticion.full_url.split("?")[0], datos))
+        if peticion.full_url.split("?")[0].endswith("/media") and peticion.get_method() == "GET":
+            return io.StringIO(json.dumps({"data": self.en_instagram}))
         if peticion.get_method() == "GET":
             return io.StringIO(json.dumps({"status_code": self.estados.pop(0) if self.estados else "FINISHED"}))
         return io.StringIO(json.dumps({"id": str(len(self.peticiones))}))
@@ -76,7 +78,7 @@ class Publicar(ConInstagramFalso):
         self.estados = ["IN_PROGRESS"] * 12 + ["FINISHED"]
         with mock.patch.dict(os.environ, MAIN):
             self.assertTrue(publicar.publicar(REEL))
-        datos = self.peticiones[0][2]
+        datos = next(d for m, _, d in self.peticiones if m == "POST")
         self.assertEqual(datos["media_type"], "REELS")
         self.assertEqual(datos["video_url"], "https://ejemplo.org/base/mp4/r.mp4")
         self.assertEqual(datos["cover_url"], "https://ejemplo.org/base/mp4/r.jpg")
@@ -89,6 +91,24 @@ class Publicar(ConInstagramFalso):
             with mock.patch.dict(os.environ, MAIN), self.assertRaises(SystemExit):
                 publicar.publicar(REEL)
         self.assertEqual(self.publicados(), [])
+
+    def test_lo_que_ya_esta_en_instagram_no_se_repite_y_se_apunta(self):
+        self.en_instagram = [{"id": "7"}, {"id": "8", "caption": "hola \n"}]
+        with mock.patch.dict(os.environ, MAIN):
+            self.assertEqual(publicar.publicar(REEL), "8")
+        self.assertEqual([m for m, _, _ in self.peticiones], ["GET"])
+
+    def test_si_no_se_puede_mirar_instagram_se_publica_igual(self):
+        api = publicar.api
+
+        def sin_lista(metodo, ruta, datos=None):
+            if metodo == "GET" and ruta.endswith("/media"):
+                raise SystemExit("error 400")
+            return api(metodo, ruta, datos)
+
+        with mock.patch.dict(os.environ, MAIN), mock.patch.object(publicar, "api", sin_lista):
+            self.assertTrue(publicar.publicar(CARRUSEL))
+        self.assertEqual(len(self.publicados()), 1)
 
     def test_fuera_de_main_no_se_publica_ni_se_crea_nada(self):
         for ref in ("refs/heads/otra", "refs/pull/3/merge", "refs/tags/main", ""):

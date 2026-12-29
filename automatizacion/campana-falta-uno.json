@@ -165,6 +165,18 @@
     "caption": "Dar clase es la parte buena. Lo de después, no tanto.\n\n¿A qué hora acabaste tú el viernes?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#mma #boxeo #artesmarciales"
   },
   {
+    "id": "video-ratas",
+    "fecha": "2027-01-17",
+    "hora": "18:00",
+    "audiencia": "familias",
+    "tipo": "reel",
+    "archivos": [
+      "mp4/video-ratas.mp4"
+    ],
+    "portada": "mp4/video-ratas.jpg",
+    "caption": "Todos los gimnasios tienen un padre que «solo venía a traerlo».\n\nMándaselo.\n\nSTRIFE, la app para gimnasios de artes marciales. Las familias reservan la clase y firman los papeles desde el móvil, gratis.\n¿El tuyo aún no la tiene? Enséñasela al profe.\n\n#bjj #jiujitsu #artesmarciales"
+  },
+  {
     "id": "el-lunes-vuelvo",
     "fecha": "2027-01-18",
     "hora": "21:00",
@@ -593,6 +605,27 @@
       "jpg/soy-yo/02.jpg"
     ],
     "caption": "Pasa. La clase empieza en cinco minutos.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjjfemenino #bjj #artesmarciales"
+  },
+  {
+    "id": "papa-quiero",
+    "fecha": "2027-03-19",
+    "hora": "21:00",
+    "audiencia": "familias",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/papa-quiero/01.jpg",
+      "jpg/papa-quiero/02.jpg",
+      "jpg/papa-quiero/03.jpg",
+      "jpg/papa-quiero/04.jpg",
+      "jpg/papa-quiero/05.jpg",
+      "jpg/papa-quiero/06.jpg",
+      "jpg/papa-quiero/07.jpg",
+      "jpg/papa-quiero/08.jpg",
+      "jpg/papa-quiero/09.jpg",
+      "jpg/papa-quiero/10.jpg",
+      "jpg/papa-quiero/11.jpg"
+    ],
+    "caption": "Feliz Día del Padre a los que solo venían a traerlo.\n\nMándaselo al tuyo.\n\nSTRIFE, la app para gimnasios de artes marciales. Las familias reservan la clase y firman los papeles desde el móvil, gratis.\n¿El tuyo aún no la tiene? Enséñasela al profe.\n\n#bjj #jiujitsu #diadelpadre"
   },
   {
     "id": "agosto",
