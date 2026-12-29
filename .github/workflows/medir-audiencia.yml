@@ -1,28 +1,57 @@
-# Solo lectura: ejecuta medir_audiencia.py con el token del secreto para comprobar que la API
-# de insights responde. No publica ni escribe nada. El repo es publico y el log tambien:
-# el script imprime ids de post y cifras, nunca el token.
+# Trae los datos de Instagram (medir_audiencia.py) y los suma al historico de la rama «medidas», cifrado: el
+# repositorio y sus logs son publicos, asi que aqui no se imprime ninguna cifra.
+# Va detras de cada ejecucion del publicador, que es quien despierta a su hora, pero mide una vez al dia y justo antes
+# de que caduquen las historias. Lanzado a mano mide siempre. No publica nada ni toca main.
+# Para leerlo, en el PC de Jaime: python automatizacion/medir_audiencia.py --leer
 name: Medir audiencia
 
 on:
+  workflow_run:
+    workflows: ["Publicar serie diaria en Instagram"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: medir-audiencia
+  cancel-in-progress: false
 
 jobs:
   medir:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: automatizacion
+
+      - uses: actions/checkout@v4
+        with:
+          ref: medidas
+          path: medidas
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Medir
+      - name: Medir, si toca
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIDAS_CLAVE: ${{ secrets.MEDIDAS_CLAVE }}
+          YA: ${{ github.event_name == 'workflow_dispatch' && '--ya' || '' }}
         run: |
           cd automatizacion
-          python3 medir_audiencia.py
+          python3 medir_audiencia.py --guardar ../medidas/medidas.cif $YA
+
+      - name: Guardar en la rama medidas
+        run: |
+          cd medidas
+          if [ -z "$(git status --porcelain)" ]; then echo "nada nuevo"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medidas.cif
+          git commit -q -m "medidas del $(TZ=Europe/Madrid date +%F)"
+          git push -q
