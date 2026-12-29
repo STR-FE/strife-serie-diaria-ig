@@ -7,7 +7,9 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 > en su fecha (8 de marzo, 19 de marzo y 14 de junio).
 >
 > **Los cinco vídeos están parados** desde el 29 de diciembre de 2026: siguen en el calendario, pero no salen. Sus días
-> (10, 14, 17 y 26 de enero y 1 de febrero) quedan sin publicación.
+> (10, 14, 17 y 26 de enero y 1 de febrero) quedan sin publicación. El de las ratas, `mp4/video-ratas.mp4`, es aquí una
+> versión anterior: si algún día se reanuda, antes hay que traer la última (`python a-repositorio.py --con-ratas`, en
+> `strife-portada-boceto/instagram/`).
 
 ## Parar
 
