@@ -2,22 +2,29 @@
 
 Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 
-> **▶ EN MARCHA.** Publica solo y de verdad. La primera serie (53 publicaciones) terminó el 27 de noviembre de 2026.
-> Ahora sale la campaña **«Falta uno»**: una al día desde el 4 de enero de 2027 hasta el 19 de febrero, y tres más
-> en su fecha (8 de marzo, 19 de marzo y 14 de junio).
+> **▶ EN MARCHA.** Publica solo y de verdad, **una al día, sin huecos y sin fin**, y cada publicación sale también
+> entera **en historias**, justo detrás. La primera serie (53 publicaciones) terminó el 27 de noviembre de 2026.
 >
-> **Los cinco vídeos están parados** desde el 29 de diciembre de 2026: siguen en el calendario, pero no salen. Sus días
-> (10, 14, 17 y 26 de enero y 1 de febrero) quedan sin publicación. El de las ratas, `mp4/video-ratas.mp4`, es aquí una
-> versión anterior: si algún día se reanuda, antes hay que traer la última (`python a-repositorio.py --con-ratas`, en
-> `strife-portada-boceto/instagram/`).
+> Ahora va la campaña **«Falta uno»**: desde el 30 de diciembre de 2026 hasta el 8 de febrero de 2027, cada una en su día
+> (`calendario.json`). Desde el 9 de febrero, **la rueda** (`ciclo.json`): 35 publicaciones que dan vueltas en el mismo
+> orden. Son cinco semanas justas, así que cada una cae siempre en el mismo día de la semana. Cuatro más tienen su fecha,
+> y ese día mandan sobre la rueda: 12 de febrero, 8 de marzo, 19 de marzo y 14 de junio.
+>
+> **Los cinco vídeos están parados** desde el 29 de diciembre de 2026 y ya no están en el calendario; los ficheros siguen en
+> `mp4/`. El de las ratas, `mp4/video-ratas.mp4`, es aquí una versión anterior: la buena es
+> `strife-portada-boceto/instagram/videos/ratas.mp4`.
 
 ## Parar
 
 - **La serie entera:** pestaña **Actions** › *Publicar serie diaria en Instagram* › **Disable workflow**. Para seguir,
-  *Enable workflow*. Ojo: al reactivarla salen las atrasadas, de una en una cada pocos minutos.
+  *Enable workflow*. Ojo: al reactivarla salen las atrasadas del calendario, de una en una cada pocos minutos. De la rueda solo
+  sale, como mucho, la de ayer.
+- **Las historias:** quita `"historias"` de las publicaciones que no las quieras (`calendario.json` y `ciclo.json`). El post sale igual.
 - **Una publicación:** en `automatizacion/calendario.json`, en `main`, añade `"parada": true,` debajo de su `"id"`.
   Para que salga, cámbiale antes la fecha en `campana-falta-uno.json` si ya ha pasado (en cuanto se quita la marca, una
-  fecha pasada sale al momento), regenera y quita la marca.
+  fecha pasada sale al momento), regenera y quita la marca. Desde el 9 de febrero, ese día lo ocupa la rueda.
+- **Una de la rueda:** lo mismo en `ciclo.json`: su día se queda vacío y las demás siguen en el suyo. No la borres de la
+  lista: las de detrás se correrían un día, y «La lavadora» dice «hoy es domingo». Se puede cambiar por otra en su sitio.
 - **Una ya publicada** se borra desde Instagram. Aquí no hace falta tocar nada: no se repite.
 
 Una entrada con la fecha pasada que llega a `main` **sale al momento**. Y si una publicación falla, la siguiente espera
@@ -27,11 +34,12 @@ detrás: se arregla o se para.
 
 | Pieza | Qué hace |
 |---|---|
-| `automatizacion/campana-falta-uno.json` | **La campaña de ahora.** Fecha, hora, ficheros y texto de cada publicación. Las imágenes están en `jpg/<id>/` y los vídeos, con su portada, en `mp4/`. |
+| `automatizacion/campana-falta-uno.json` | **La campaña de ahora.** Fecha, hora, ficheros y texto de cada publicación. Las imágenes están en `jpg/<id>/`, y las de las historias, en vertical, en `historias/<id>/`. |
+| `automatizacion/ciclo.json` | **La rueda.** Desde qué día (`desde`) y qué publicaciones, en orden. El día que el calendario tiene algo, la rueda lo cede y sigue. En el registro, cada vuelta se apunta con su fecha: `falta-uno@2027-02-15`. |
 | `pies-de-foto.txt` | La serie anterior. El texto de los 29 posts (`DÍA N`) y de los 21 carruseles (`CARRUSEL`, con su `Id:`). |
 | `automatizacion/generar_calendario.py` | **El que ordena.** Junta la serie anterior (`ORDEN` y `HORAS`) y la campaña. No toca lo ya publicado ni lo parado. |
 | `automatizacion/calendario.json` | **El plan.** Fecha, hora, imágenes y texto de cada publicación. No se edita a mano, salvo para parar una publicación: se regenera. |
-| `automatizacion/publicar.py` | **El que publica.** Si hay post, ya es su hora y no consta en el registro, lo publica. Imagen, carrusel o vídeo (reel, que sale también en el perfil). |
+| `automatizacion/publicar.py` | **El que publica.** Si hay post, ya es su hora y no consta en el registro, lo publica: imagen, carrusel o vídeo (reel, que sale también en el perfil). Detrás pone sus imágenes en historias, en orden. Si alguna falla, sale un aviso en Actions y lo reintenta en las ejecuciones de las tres horas siguientes. |
 | `automatizacion/registro.json` | **La memoria.** Lo ya publicado, para no repetirlo nunca. Lo escribe el workflow. Y si no llegara a guardarse, `publicar.py` mira antes en Instagram si el texto ya está publicado. |
 | `.github/workflows/publicar-instagram.yml` | **El despertador.** Corre en GitHub cada 15 minutos; no depende de ningún ordenador. |
 | `.github/workflows/renovar-token.yml` | **El token.** Los días 1 y 20 comprueba que el token se puede renovar (ver §5). |
@@ -44,16 +52,16 @@ no la mueve. GitHub retrasa y se salta muchas ejecuciones del cron (hay días co
 puede salir tarde: `publicar.py` publica siempre el más antiguo que ya pasó su hora y no está en el registro, uno por
 ejecución, aunque sea al día siguiente. Ninguno se pierde.
 
-La campaña «Falta uno» sale a la hora con más seguidores conectados, leída el 29 de diciembre de 2026 en el panel de
+La campaña «Falta uno» y la rueda salen a la hora con más seguidores conectados, leída el 29 de diciembre de 2026 en el panel de
 Instagram (Panel para profesionales › Estadísticas › «Momentos de más actividad»), con 198 seguidores:
 
 | L, M, X, V | Jueves | Sábado y domingo |
 |---|---|---|
 | 21:00 | 12:00 | 18:00 |
 
-Cuatro llevan hora propia por lo que enseñan: `hoy-hay-clase` y `soy-yo`, a las 12:00; `video-profe` y `tu-profe`, a las
-21:00. La API (`medir_audiencia.py`) sigue devolviendo vacía la hora de conexión: para revisarlas, mira el panel. Las horas
-de la serie anterior están en `HORAS`, en `generar_calendario.py`.
+Dos llevan hora propia por lo que enseñan: `hoy-hay-clase` y `soy-yo`, a las 12:00. La API (`medir_audiencia.py`) sigue
+devolviendo vacía la hora de conexión: para revisarlas, mira el panel. Las horas de la serie anterior están en `HORAS`, en
+`generar_calendario.py`.
 
 ## 3. El orden de la serie anterior
 
@@ -65,7 +73,8 @@ presenta una idea y la guía de al lado la enseña paso a paso. Los cierres de m
 
 | Qué | Dónde | Cómo |
 |---|---|---|
-| Fecha, hora o texto de la campaña | `campana-falta-uno.json` | cambiar el campo y regenerar |
+| Imágenes, orden, fechas o textos de la campaña y de la rueda | `strife-portada-boceto/instagram/` | `publicaciones.mjs` (y `campana.mjs` e `historias.py` si cambia una imagen); luego `python a-repositorio.py`, que lo trae todo aquí y regenera |
+| Un retoque rápido de fecha, hora o texto | `campana-falta-uno.json` o `ciclo.json` | cambiar el campo y regenerar. Hay que cambiarlo también en `publicaciones.mjs` o se perderá al traerla de nuevo |
 | Orden o público de la serie anterior | `ORDEN` en `generar_calendario.py` | mover filas |
 | Horas de la serie anterior | `HORAS` en `generar_calendario.py` | una lista de 7 por público |
 | Textos de la serie anterior | `pies-de-foto.txt` | respeta `Pie:`, `Tags:` e `Id:` |
@@ -98,13 +107,17 @@ un correo o un commit.
 |---|---|
 | ver qué saldría hoy | `cd automatizacion && python3 publicar.py --dry-run` |
 | ver un post concreto | `python3 publicar.py --id guia-clases --dry-run` |
+| ver qué saldrá un día de la rueda | `python3 publicar.py --fecha 2027-04-23 --dry-run` |
 | probar de verdad con Instagram, sin publicar | Actions › *Run workflow* › la rama, `id` (varios, separados por comas) y `prueba` marcado |
+| probar una de la rueda | igual, con su fecha en el `id`: `papa-quiero-siempre@2027-04-23` |
 | publicar uno a mano, ya | Actions › *Run workflow* en `main` › `id` y `dry_run` desmarcado |
 
-El modo prueba pasa las pruebas, crea los contenedores en Instagram con los ficheros de esa rama, espera a que estén listos y
-ahí se queda; caducan solos a las 24 horas. Desde una rama que no sea `main` no se puede publicar. De tres en tres como mucho:
+El modo prueba pasa las pruebas, crea los contenedores en Instagram (los del post y los de sus historias) con los ficheros de esa
+rama, espera a que estén listos y ahí se queda; caducan solos a las 24 horas. Desde una rama que no sea `main` no se puede publicar. De tres en tres como mucho:
 Instagram limita las consultas por hora y, si salta «Application request limit reached», hay que esperar una hora. Publicando
 una al día no pasa.
+
+Como la rueda no se acaba, si cambia el precio o una pantalla de la app que sale en ella, hay que rehacer esa imagen.
 
 ## 7. Las imágenes de la serie anterior
 

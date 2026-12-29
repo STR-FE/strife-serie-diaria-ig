@@ -1,7 +1,7 @@
 [
   {
     "id": "ultima-libreta",
-    "fecha": "2027-01-04",
+    "fecha": "2026-12-30",
     "hora": "21:00",
     "audiencia": "centro",
     "tipo": "carrusel",
@@ -9,7 +9,99 @@
       "jpg/ultima-libreta/01.jpg",
       "jpg/ultima-libreta/02.jpg"
     ],
+    "historias": [
+      "historias/ultima-libreta/01.jpg",
+      "historias/ultima-libreta/02.jpg"
+    ],
     "caption": "Le has tenido cariño. Pero ya está.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #judo #mma #boxeo"
+  },
+  {
+    "id": "vino-una",
+    "fecha": "2026-12-31",
+    "hora": "12:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/vino-una/01.jpg",
+      "jpg/vino-una/02.jpg",
+      "jpg/vino-una/03.jpg"
+    ],
+    "historias": [
+      "historias/vino-una/01.jpg",
+      "historias/vino-una/02.jpg",
+      "historias/vino-una/03.jpg"
+    ],
+    "caption": "Por los que han dado clase para uno con las mismas ganas que para veinte.\n\nMándaselo a ese profe.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #kickboxing #artesmarciales"
+  },
+  {
+    "id": "en-forma",
+    "fecha": "2027-01-01",
+    "hora": "21:00",
+    "audiencia": "alumno",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/en-forma/01.jpg",
+      "jpg/en-forma/02.jpg"
+    ],
+    "historias": [
+      "historias/en-forma/01.jpg",
+      "historias/en-forma/02.jpg"
+    ],
+    "caption": "Las zapatillas ya las tiene. Le falta venir.\n\nMándaselo.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #boxeo #artesmarciales"
+  },
+  {
+    "id": "tiene-llaves",
+    "fecha": "2027-01-02",
+    "hora": "18:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/tiene-llaves/01.jpg",
+      "jpg/tiene-llaves/02.jpg",
+      "jpg/tiene-llaves/03.jpg"
+    ],
+    "historias": [
+      "historias/tiene-llaves/01.jpg",
+      "historias/tiene-llaves/02.jpg",
+      "historias/tiene-llaves/03.jpg"
+    ],
+    "caption": "Móvil con teclas y cinturón negro. Paco no se va a bajar nada, y no pasa nada.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#judo #karate #artesmarciales"
+  },
+  {
+    "id": "la-nevera",
+    "fecha": "2027-01-03",
+    "hora": "18:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/la-nevera/01.jpg",
+      "jpg/la-nevera/02.jpg",
+      "jpg/la-nevera/03.jpg"
+    ],
+    "historias": [
+      "historias/la-nevera/01.jpg",
+      "historias/la-nevera/02.jpg",
+      "historias/la-nevera/03.jpg"
+    ],
+    "caption": "Si en tu casa saben quién va al día y quién no, esto es para ti.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo"
+  },
+  {
+    "id": "primer-dia",
+    "fecha": "2027-01-04",
+    "hora": "21:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/primer-dia/01.jpg",
+      "jpg/primer-dia/02.jpg",
+      "jpg/primer-dia/03.jpg"
+    ],
+    "historias": [
+      "historias/primer-dia/01.jpg",
+      "historias/primer-dia/02.jpg",
+      "historias/primer-dia/03.jpg"
+    ],
+    "caption": "Hoy hay alguien en un coche, delante de tu gimnasio, pensando si entra.\n\n¿Te acuerdas de tu primer día?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #artesmarciales"
   },
   {
     "id": "los-perros",
@@ -21,6 +113,11 @@
       "jpg/los-perros/01.jpg",
       "jpg/los-perros/02.jpg",
       "jpg/los-perros/03.jpg"
+    ],
+    "historias": [
+      "historias/los-perros/01.jpg",
+      "historias/los-perros/02.jpg",
+      "historias/los-perros/03.jpg"
     ],
     "caption": "¿Cómo explicas tú dónde está el gimnasio? Cuéntalo en los comentarios.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo"
   },
@@ -36,6 +133,12 @@
       "jpg/seis-de-enero/03.jpg",
       "jpg/seis-de-enero/04.jpg"
     ],
+    "historias": [
+      "historias/seis-de-enero/01.jpg",
+      "historias/seis-de-enero/02.jpg",
+      "historias/seis-de-enero/03.jpg",
+      "historias/seis-de-enero/04.jpg"
+    ],
     "caption": "Enero se llena solo. Febrero, no.\n\n¿Cuánto les das a esos guantes?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #kickboxing #artesmarciales"
   },
   {
@@ -49,19 +152,30 @@
       "jpg/amor-al-excel/02.jpg",
       "jpg/amor-al-excel/03.jpg"
     ],
+    "historias": [
+      "historias/amor-al-excel/01.jpg",
+      "historias/amor-al-excel/02.jpg",
+      "historias/amor-al-excel/03.jpg"
+    ],
     "caption": "Abriste un gimnasio para enseñar. Las cuentas pueden ocupar bastante menos.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #mma #artesmarciales"
   },
   {
-    "id": "en-forma",
+    "id": "campeon",
     "fecha": "2027-01-08",
     "hora": "21:00",
-    "audiencia": "alumno",
+    "audiencia": "centro",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/en-forma/01.jpg",
-      "jpg/en-forma/02.jpg"
+      "jpg/campeon/01.jpg",
+      "jpg/campeon/02.jpg",
+      "jpg/campeon/03.jpg"
     ],
-    "caption": "Las zapatillas ya las tiene. Le falta venir.\n\nMándaselo.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #boxeo #artesmarciales"
+    "historias": [
+      "historias/campeon/01.jpg",
+      "historias/campeon/02.jpg",
+      "historias/campeon/03.jpg"
+    ],
+    "caption": "Lleva dos meses viniendo y ya es tarde para preguntarle cómo se llama.\n\n¿A cuántos llamas tú «campeón»?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #mma"
   },
   {
     "id": "esparadrapo",
@@ -73,19 +187,29 @@
       "jpg/esparadrapo/01.jpg",
       "jpg/esparadrapo/02.jpg"
     ],
+    "historias": [
+      "historias/esparadrapo/01.jpg",
+      "historias/esparadrapo/02.jpg"
+    ],
     "caption": "Vale unos céntimos y no lo cambiarías por nada.\n\n¿Quién te puso la primera raya?\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #jiujitsu #artesmarciales"
   },
   {
-    "id": "video-ronda",
+    "id": "y-pablo",
     "fecha": "2027-01-10",
     "hora": "18:00",
-    "audiencia": "alumno",
-    "tipo": "reel",
+    "audiencia": "centro",
+    "tipo": "carrusel",
     "archivos": [
-      "mp4/video-ronda.mp4"
+      "jpg/y-pablo/01.jpg",
+      "jpg/y-pablo/02.jpg",
+      "jpg/y-pablo/03.jpg"
     ],
-    "portada": "mp4/video-ronda.jpg",
-    "caption": "Cinco minutos no duran lo mismo para todos.\n\n¿Tú eres el de arriba o el de abajo?\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #judo #mma"
+    "historias": [
+      "historias/y-pablo/01.jpg",
+      "historias/y-pablo/02.jpg",
+      "historias/y-pablo/03.jpg"
+    ],
+    "caption": "Pablo se apuntó. Julia también, pero copió la lista de antes.\n\nA Pablo no se lo ha dicho nadie.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #mma"
   },
   {
     "id": "falta-uno",
@@ -98,6 +222,12 @@
       "jpg/falta-uno/02.jpg",
       "jpg/falta-uno/03.jpg",
       "jpg/falta-uno/04.jpg"
+    ],
+    "historias": [
+      "historias/falta-uno/01.jpg",
+      "historias/falta-uno/02.jpg",
+      "historias/falta-uno/03.jpg",
+      "historias/falta-uno/04.jpg"
     ],
     "caption": "Nadie avisa de que lo deja. Un día falta, luego otro, y cuando te das cuenta ya no vuelve.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #artesmarciales"
   },
@@ -112,6 +242,11 @@
       "jpg/siete-guantes/02.jpg",
       "jpg/siete-guantes/03.jpg"
     ],
+    "historias": [
+      "historias/siete-guantes/01.jpg",
+      "historias/siete-guantes/02.jpg",
+      "historias/siete-guantes/03.jpg"
+    ],
     "caption": "Los de la derecha se los llevó alguien que los iba a devolver el lunes.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #kickboxing #muaythai"
   },
   {
@@ -125,19 +260,30 @@
       "jpg/estrangularte/02.jpg",
       "jpg/estrangularte/03.jpg"
     ],
+    "historias": [
+      "historias/estrangularte/01.jpg",
+      "historias/estrangularte/02.jpg",
+      "historias/estrangularte/03.jpg"
+    ],
     "caption": "Aprendió el mataleón contigo. Lo de pagar antes del día 5, todavía no.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #jiujitsu #grappling"
   },
   {
-    "id": "video-profe",
+    "id": "tatami-limpio",
     "fecha": "2027-01-14",
-    "hora": "21:00",
+    "hora": "12:00",
     "audiencia": "centro",
-    "tipo": "reel",
+    "tipo": "carrusel",
     "archivos": [
-      "mp4/video-profe.mp4"
+      "jpg/tatami-limpio/01.jpg",
+      "jpg/tatami-limpio/02.jpg",
+      "jpg/tatami-limpio/03.jpg"
     ],
-    "portada": "mp4/video-profe.jpg",
-    "caption": "Dieciocho minutos. ¿A quién llamas?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo"
+    "historias": [
+      "historias/tatami-limpio/01.jpg",
+      "historias/tatami-limpio/02.jpg",
+      "historias/tatami-limpio/03.jpg"
+    ],
+    "caption": "Gracias de parte de todos los que se han tumbado encima sin pensarlo.\n\nMándaselo a quien friega el vuestro.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#judo #bjj #artesmarciales"
   },
   {
     "id": "hoy-vamos-suave",
@@ -148,6 +294,10 @@
     "archivos": [
       "jpg/hoy-vamos-suave/01.jpg",
       "jpg/hoy-vamos-suave/02.jpg"
+    ],
+    "historias": [
+      "historias/hoy-vamos-suave/01.jpg",
+      "historias/hoy-vamos-suave/02.jpg"
     ],
     "caption": "Las tres mentiras del tatami: «vamos suave», «la última» y «si yo no hago fuerza».\n\nEtiqueta al que dice las tres.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #jiujitsu #grappling"
   },
@@ -162,19 +312,28 @@
       "jpg/tu-no/02.jpg",
       "jpg/tu-no/03.jpg"
     ],
+    "historias": [
+      "historias/tu-no/01.jpg",
+      "historias/tu-no/02.jpg",
+      "historias/tu-no/03.jpg"
+    ],
     "caption": "Dar clase es la parte buena. Lo de después, no tanto.\n\n¿A qué hora acabaste tú el viernes?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#mma #boxeo #artesmarciales"
   },
   {
-    "id": "video-ratas",
+    "id": "en-un-video",
     "fecha": "2027-01-17",
     "hora": "18:00",
-    "audiencia": "familias",
-    "tipo": "reel",
+    "audiencia": "alumno",
+    "tipo": "carrusel",
     "archivos": [
-      "mp4/video-ratas.mp4"
+      "jpg/en-un-video/01.jpg",
+      "jpg/en-un-video/02.jpg"
     ],
-    "portada": "mp4/video-ratas.jpg",
-    "caption": "Todos los gimnasios tienen un padre que «solo venía a traerlo».\n\nMándaselo.\n\nSTRIFE, la app para gimnasios de artes marciales. Las familias reservan la clase y firman los papeles desde el móvil, gratis.\n¿El tuyo aún no la tiene? Enséñasela al profe.\n\n#bjj #jiujitsu #artesmarciales"
+    "historias": [
+      "historias/en-un-video/01.jpg",
+      "historias/en-un-video/02.jpg"
+    ],
+    "caption": "Todos tenemos un compañero que llega cada semana con una técnica nueva. Y otro que la sufre.\n\n¿Cuál eres tú?\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #grappling #jiujitsu"
   },
   {
     "id": "el-lunes-vuelvo",
@@ -187,6 +346,11 @@
       "jpg/el-lunes-vuelvo/02.jpg",
       "jpg/el-lunes-vuelvo/03.jpg"
     ],
+    "historias": [
+      "historias/el-lunes-vuelvo/01.jpg",
+      "historias/el-lunes-vuelvo/02.jpg",
+      "historias/el-lunes-vuelvo/03.jpg"
+    ],
     "caption": "Todos los gimnasios tienen un Marcos. ¿Cuántos lunes lleva el tuyo?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #muaythai #artesmarciales"
   },
   {
@@ -198,6 +362,10 @@
     "archivos": [
       "jpg/un-martes/01.jpg",
       "jpg/un-martes/02.jpg"
+    ],
+    "historias": [
+      "historias/un-martes/01.jpg",
+      "historias/un-martes/02.jpg"
     ],
     "caption": "Mándaselo a quien no falta nunca. Esta es su medalla.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#boxeo #muaythai #artesmarciales"
   },
@@ -212,6 +380,11 @@
       "jpg/hoy-hay-clase/02.jpg",
       "jpg/hoy-hay-clase/03.jpg"
     ],
+    "historias": [
+      "historias/hoy-hay-clase/01.jpg",
+      "historias/hoy-hay-clase/02.jpg",
+      "historias/hoy-hay-clase/03.jpg"
+    ],
     "caption": "¿Cuántas veces te lo han preguntado esta semana?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #mma"
   },
   {
@@ -224,6 +397,11 @@
       "jpg/sales-de-trabajar/01.jpg",
       "jpg/sales-de-trabajar/02.jpg",
       "jpg/sales-de-trabajar/03.jpg"
+    ],
+    "historias": [
+      "historias/sales-de-trabajar/01.jpg",
+      "historias/sales-de-trabajar/02.jpg",
+      "historias/sales-de-trabajar/03.jpg"
     ],
     "caption": "De ocho a cinco, un trabajo. De cinco y media a diez, el otro.\n\n¿Y el tuyo, a qué hora empieza?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #mma #artesmarciales"
   },
@@ -238,6 +416,11 @@
       "jpg/que-viernes/02.jpg",
       "jpg/que-viernes/03.jpg"
     ],
+    "historias": [
+      "historias/que-viernes/01.jpg",
+      "historias/que-viernes/02.jpg",
+      "historias/que-viernes/03.jpg"
+    ],
     "caption": "Enero tiene cinco viernes. No es por meter presión.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #artesmarciales"
   },
   {
@@ -250,6 +433,10 @@
       "jpg/cuando-me-toca/01.jpg",
       "jpg/cuando-me-toca/02.jpg"
     ],
+    "historias": [
+      "historias/cuando-me-toca/01.jpg",
+      "historias/cuando-me-toca/02.jpg"
+    ],
     "caption": "Regla número uno del cinturón: no se pregunta.\n\nMándaselo a quien pregunta todos los meses.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #judo #karate"
   },
   {
@@ -261,6 +448,10 @@
     "archivos": [
       "jpg/sois-siete/01.jpg",
       "jpg/sois-siete/02.jpg"
+    ],
+    "historias": [
+      "historias/sois-siete/01.jpg",
+      "historias/sois-siete/02.jpg"
     ],
     "caption": "Al que sobra le toca con el profe. Suerte.\n\nMándaselo a quien ya ha dicho que mañana no viene.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #judo #grappling"
   },
@@ -275,19 +466,28 @@
       "jpg/se-busca/02.jpg",
       "jpg/se-busca/03.jpg"
     ],
+    "historias": [
+      "historias/se-busca/01.jpg",
+      "historias/se-busca/02.jpg",
+      "historias/se-busca/03.jpg"
+    ],
     "caption": "Si ves a Marcos, dile que el tatami sigue donde lo dejó.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #mma #artesmarciales"
   },
   {
-    "id": "video-audio",
+    "id": "no-quiero-ir",
     "fecha": "2027-01-26",
     "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "reel",
+    "audiencia": "alumno",
+    "tipo": "carrusel",
     "archivos": [
-      "mp4/video-audio.mp4"
+      "jpg/no-quiero-ir/01.jpg",
+      "jpg/no-quiero-ir/02.jpg"
     ],
-    "portada": "mp4/video-audio.jpg",
-    "caption": "Lo has escuchado entero, por si acaso.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo"
+    "historias": [
+      "historias/no-quiero-ir/01.jpg",
+      "historias/no-quiero-ir/02.jpg"
+    ],
+    "caption": "Entre una frase y la otra, una hora y cuarto.\n\nMándaselo a quien ya está buscando excusa para mañana.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #boxeo #artesmarciales"
   },
   {
     "id": "vendo-kimono",
@@ -299,6 +499,11 @@
       "jpg/vendo-kimono/01.jpg",
       "jpg/vendo-kimono/02.jpg",
       "jpg/vendo-kimono/03.jpg"
+    ],
+    "historias": [
+      "historias/vendo-kimono/01.jpg",
+      "historias/vendo-kimono/02.jpg",
+      "historias/vendo-kimono/03.jpg"
     ],
     "caption": "Cuando lo ves en venta, suele ser tarde.\n\nQue no sea el de Marcos.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #judo #jiujitsu"
   },
@@ -313,6 +518,11 @@
       "jpg/papel-higienico/02.jpg",
       "jpg/papel-higienico/03.jpg"
     ],
+    "historias": [
+      "historias/papel-higienico/01.jpg",
+      "historias/papel-higienico/02.jpg",
+      "historias/papel-higienico/03.jpg"
+    ],
     "caption": "Esto no venía en el curso de entrenador.\n\n¿Cuántos rollos gastáis al mes? Sin mentir.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #artesmarciales"
   },
   {
@@ -323,6 +533,9 @@
     "tipo": "imagen",
     "archivos": [
       "jpg/la-tabla-mas-aburrida/01.jpg"
+    ],
+    "historias": [
+      "historias/la-tabla-mas-aburrida/01.jpg"
     ],
     "caption": "Hemos intentado hacerla más emocionante. No había manera.\n\nTodo incluido. Y sin permanencia.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #judo #mma #boxeo"
   },
@@ -337,6 +550,11 @@
       "jpg/mas-o-menos/02.jpg",
       "jpg/mas-o-menos/03.jpg"
     ],
+    "historias": [
+      "historias/mas-o-menos/01.jpg",
+      "historias/mas-o-menos/02.jpg",
+      "historias/mas-o-menos/03.jpg"
+    ],
     "caption": "«Más o menos» no es un número.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo"
   },
   {
@@ -349,31 +567,45 @@
       "jpg/la-lavadora/01.jpg",
       "jpg/la-lavadora/02.jpg"
     ],
+    "historias": [
+      "historias/la-lavadora/01.jpg",
+      "historias/la-lavadora/02.jpg"
+    ],
     "caption": "Esto te pasa mañana. Hoy es domingo: si el kimono sigue en la bolsa, aún te da tiempo.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#judo #karate #artesmarciales"
   },
   {
-    "id": "video-escribiendo",
+    "id": "todo-lo-que-dijo",
     "fecha": "2027-02-01",
     "hora": "21:00",
     "audiencia": "centro",
-    "tipo": "reel",
+    "tipo": "carrusel",
     "archivos": [
-      "mp4/video-escribiendo.mp4"
+      "jpg/todo-lo-que-dijo/01.jpg",
+      "jpg/todo-lo-que-dijo/02.jpg",
+      "jpg/todo-lo-que-dijo/03.jpg"
     ],
-    "portada": "mp4/video-escribiendo.jpg",
-    "caption": "¿Le escribes tú?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #artesmarciales"
+    "historias": [
+      "historias/todo-lo-que-dijo/01.jpg",
+      "historias/todo-lo-que-dijo/02.jpg",
+      "historias/todo-lo-que-dijo/03.jpg"
+    ],
+    "caption": "Casi nadie se despide. Se nota antes en la lista que en la cara.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #artesmarciales"
   },
   {
-    "id": "no-quiero-ir",
+    "id": "tu-profe",
     "fecha": "2027-02-02",
     "hora": "21:00",
     "audiencia": "alumno",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/no-quiero-ir/01.jpg",
-      "jpg/no-quiero-ir/02.jpg"
+      "jpg/tu-profe/01.jpg",
+      "jpg/tu-profe/02.jpg"
     ],
-    "caption": "Entre una frase y la otra, una hora y cuarto.\n\nMándaselo a quien ya está buscando excusa para mañana.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #boxeo #artesmarciales"
+    "historias": [
+      "historias/tu-profe/01.jpg",
+      "historias/tu-profe/02.jpg"
+    ],
+    "caption": "Lo verá cuando apague la luz.\n\nSi aún no tenéis STRIFE, que nos escriba.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#kickboxing #boxeo #mma"
   },
   {
     "id": "lo-del-mes",
@@ -385,6 +617,11 @@
       "jpg/lo-del-mes/01.jpg",
       "jpg/lo-del-mes/02.jpg",
       "jpg/lo-del-mes/03.jpg"
+    ],
+    "historias": [
+      "historias/lo-del-mes/01.jpg",
+      "historias/lo-del-mes/02.jpg",
+      "historias/lo-del-mes/03.jpg"
     ],
     "caption": "¿Dónde lo guardas tú? El calcetín no cuenta.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #jiujitsu #judo"
   },
@@ -399,6 +636,11 @@
       "jpg/el-boli/02.jpg",
       "jpg/el-boli/03.jpg"
     ],
+    "historias": [
+      "historias/el-boli/01.jpg",
+      "historias/el-boli/02.jpg",
+      "historias/el-boli/03.jpg"
+    ],
     "caption": "¿Cuántos bolis lleváis este año?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #judo #artesmarciales"
   },
   {
@@ -412,19 +654,30 @@
       "jpg/la-chancla/02.jpg",
       "jpg/la-chancla/03.jpg"
     ],
+    "historias": [
+      "historias/la-chancla/01.jpg",
+      "historias/la-chancla/02.jpg",
+      "historias/la-chancla/03.jpg"
+    ],
     "caption": "¿Qué es lo más raro que se ha dejado alguien en tu gimnasio?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #artesmarciales"
   },
   {
-    "id": "en-un-video",
+    "id": "en-la-cabeza",
     "fecha": "2027-02-06",
     "hora": "18:00",
-    "audiencia": "alumno",
+    "audiencia": "centro",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/en-un-video/01.jpg",
-      "jpg/en-un-video/02.jpg"
+      "jpg/en-la-cabeza/01.jpg",
+      "jpg/en-la-cabeza/02.jpg",
+      "jpg/en-la-cabeza/03.jpg"
     ],
-    "caption": "Todos tenemos un compañero que llega cada semana con una técnica nueva. Y otro que la sufre.\n\n¿Cuál eres tú?\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #grappling #jiujitsu"
+    "historias": [
+      "historias/en-la-cabeza/01.jpg",
+      "historias/en-la-cabeza/02.jpg",
+      "historias/en-la-cabeza/03.jpg"
+    ],
+    "caption": "Quién viene, quién ha pagado y a quién le toca cinturón. Y luego haces seis asaltos.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #mma #muaythai"
   },
   {
     "id": "leo-judo",
@@ -436,101 +689,15 @@
       "jpg/leo-judo/01.jpg",
       "jpg/leo-judo/02.jpg"
     ],
+    "historias": [
+      "historias/leo-judo/01.jpg",
+      "historias/leo-judo/02.jpg"
+    ],
     "caption": "Casi cuela, Leo.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#judo #karate #artesmarciales"
   },
   {
-    "id": "todo-lo-que-dijo",
-    "fecha": "2027-02-08",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/todo-lo-que-dijo/01.jpg",
-      "jpg/todo-lo-que-dijo/02.jpg",
-      "jpg/todo-lo-que-dijo/03.jpg"
-    ],
-    "caption": "Casi nadie se despide. Se nota antes en la lista que en la cara.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #artesmarciales"
-  },
-  {
-    "id": "tatami-limpio",
-    "fecha": "2027-02-09",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/tatami-limpio/01.jpg",
-      "jpg/tatami-limpio/02.jpg",
-      "jpg/tatami-limpio/03.jpg"
-    ],
-    "caption": "Gracias de parte de todos los que se han tumbado encima sin pensarlo.\n\nMándaselo a quien friega el vuestro.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#judo #bjj #artesmarciales"
-  },
-  {
-    "id": "siete-sergios",
-    "fecha": "2027-02-10",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/siete-sergios/01.jpg",
-      "jpg/siete-sergios/02.jpg",
-      "jpg/siete-sergios/03.jpg"
-    ],
-    "caption": "¿Cuál es el nombre que más se repite en tu gimnasio?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #mma #artesmarciales"
-  },
-  {
-    "id": "tu-profe",
-    "fecha": "2027-02-11",
-    "hora": "21:00",
-    "audiencia": "alumno",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/tu-profe/01.jpg",
-      "jpg/tu-profe/02.jpg"
-    ],
-    "caption": "Lo verá cuando apague la luz.\n\nSi aún no tenéis STRIFE, que nos escriba.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#kickboxing #boxeo #mma"
-  },
-  {
-    "id": "primer-dia",
-    "fecha": "2027-02-12",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/primer-dia/01.jpg",
-      "jpg/primer-dia/02.jpg",
-      "jpg/primer-dia/03.jpg"
-    ],
-    "caption": "Hoy hay alguien en un coche, delante de tu gimnasio, pensando si entra.\n\n¿Te acuerdas de tu primer día?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #artesmarciales"
-  },
-  {
-    "id": "en-la-cabeza",
-    "fecha": "2027-02-13",
-    "hora": "18:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/en-la-cabeza/01.jpg",
-      "jpg/en-la-cabeza/02.jpg",
-      "jpg/en-la-cabeza/03.jpg"
-    ],
-    "caption": "Quién viene, quién ha pagado y a quién le toca cinturón. Y luego haces seis asaltos.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #mma #muaythai"
-  },
-  {
-    "id": "la-nevera",
-    "fecha": "2027-02-14",
-    "hora": "18:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/la-nevera/01.jpg",
-      "jpg/la-nevera/02.jpg",
-      "jpg/la-nevera/03.jpg"
-    ],
-    "caption": "Si en tu casa saben quién va al día y quién no, esto es para ti.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo"
-  },
-  {
     "id": "no-estaban",
-    "fecha": "2027-02-15",
+    "fecha": "2027-02-08",
     "hora": "21:00",
     "audiencia": "centro",
     "tipo": "carrusel",
@@ -540,59 +707,31 @@
       "jpg/no-estaban/03.jpg",
       "jpg/no-estaban/04.jpg"
     ],
+    "historias": [
+      "historias/no-estaban/01.jpg",
+      "historias/no-estaban/02.jpg",
+      "historias/no-estaban/03.jpg",
+      "historias/no-estaban/04.jpg"
+    ],
     "caption": "Dijo que volvía el lunes. Tardó unos cuantos. Alguien le escribió y, sin avisar, un día había unas zapatillas más en la puerta.\n\nEscríbele tú también al tuyo.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #artesmarciales"
   },
   {
-    "id": "tiene-llaves",
-    "fecha": "2027-02-16",
+    "id": "siete-sergios",
+    "fecha": "2027-02-12",
     "hora": "21:00",
     "audiencia": "centro",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/tiene-llaves/01.jpg",
-      "jpg/tiene-llaves/02.jpg",
-      "jpg/tiene-llaves/03.jpg"
+      "jpg/siete-sergios/01.jpg",
+      "jpg/siete-sergios/02.jpg",
+      "jpg/siete-sergios/03.jpg"
     ],
-    "caption": "Móvil con teclas y cinturón negro. Paco no se va a bajar nada, y no pasa nada.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#judo #karate #artesmarciales"
-  },
-  {
-    "id": "vino-una",
-    "fecha": "2027-02-17",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/vino-una/01.jpg",
-      "jpg/vino-una/02.jpg",
-      "jpg/vino-una/03.jpg"
+    "historias": [
+      "historias/siete-sergios/01.jpg",
+      "historias/siete-sergios/02.jpg",
+      "historias/siete-sergios/03.jpg"
     ],
-    "caption": "Por los que han dado clase para uno con las mismas ganas que para veinte.\n\nMándaselo a ese profe.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #kickboxing #artesmarciales"
-  },
-  {
-    "id": "campeon",
-    "fecha": "2027-02-18",
-    "hora": "12:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/campeon/01.jpg",
-      "jpg/campeon/02.jpg",
-      "jpg/campeon/03.jpg"
-    ],
-    "caption": "Lleva dos meses viniendo y ya es tarde para preguntarle cómo se llama.\n\n¿A cuántos llamas tú «campeón»?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #mma"
-  },
-  {
-    "id": "y-pablo",
-    "fecha": "2027-02-19",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/y-pablo/01.jpg",
-      "jpg/y-pablo/02.jpg",
-      "jpg/y-pablo/03.jpg"
-    ],
-    "caption": "Pablo se apuntó. Julia también, pero copió la lista de antes.\n\nA Pablo no se lo ha dicho nadie.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #mma"
+    "caption": "¿Cuál es el nombre que más se repite en tu gimnasio?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#boxeo #mma #artesmarciales"
   },
   {
     "id": "soy-yo",
@@ -603,6 +742,10 @@
     "archivos": [
       "jpg/soy-yo/01.jpg",
       "jpg/soy-yo/02.jpg"
+    ],
+    "historias": [
+      "historias/soy-yo/01.jpg",
+      "historias/soy-yo/02.jpg"
     ],
     "caption": "Pasa. La clase empieza en cinco minutos.\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjjfemenino #bjj #artesmarciales"
   },
@@ -625,6 +768,19 @@
       "jpg/papa-quiero/10.jpg",
       "jpg/papa-quiero/11.jpg"
     ],
+    "historias": [
+      "historias/papa-quiero/01.jpg",
+      "historias/papa-quiero/02.jpg",
+      "historias/papa-quiero/03.jpg",
+      "historias/papa-quiero/04.jpg",
+      "historias/papa-quiero/05.jpg",
+      "historias/papa-quiero/06.jpg",
+      "historias/papa-quiero/07.jpg",
+      "historias/papa-quiero/08.jpg",
+      "historias/papa-quiero/09.jpg",
+      "historias/papa-quiero/10.jpg",
+      "historias/papa-quiero/11.jpg"
+    ],
     "caption": "Feliz Día del Padre a los que solo venían a traerlo.\n\nMándaselo al tuyo.\n\nSTRIFE, la app para gimnasios de artes marciales. Las familias reservan la clase y firman los papeles desde el móvil, gratis.\n¿El tuyo aún no la tiene? Enséñasela al profe.\n\n#bjj #jiujitsu #diadelpadre"
   },
   {
@@ -637,6 +793,11 @@
       "jpg/agosto/01.jpg",
       "jpg/agosto/02.jpg",
       "jpg/agosto/03.jpg"
+    ],
+    "historias": [
+      "historias/agosto/01.jpg",
+      "historias/agosto/02.jpg",
+      "historias/agosto/03.jpg"
     ],
     "caption": "¿Cerráis en agosto? Cuéntanos cómo lo hacéis.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #boxeo #artesmarciales"
   }

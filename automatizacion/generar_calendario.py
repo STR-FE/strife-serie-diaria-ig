@@ -8,6 +8,9 @@ Detrás va la campaña «Falta uno» (campana-falta-uno.json), que ya trae la fe
 publicación. Lo que esté marcado con "parada": true en calendario.json sigue parado al regenerar,
 y lo ya publicado no se toca.
 
+Los días sin nada en el calendario los pone el ciclo (ciclo.json), que publicar.py lee tal cual: aquí
+solo se comprueba que no le falte ningún fichero.
+
   python3 generar_calendario.py        (la serie empezó el 2026-10-06; otra fecha, como argumento)
 """
 import json, os, re, subprocess, sys
@@ -17,6 +20,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = RAIZ / "pies-de-foto.txt"
 CAMPANA = Path(__file__).resolve().parent / "campana-falta-uno.json"
+CICLO = Path(__file__).resolve().parent / "ciclo.json"
 DESTINO = Path(__file__).resolve().parent / "calendario.json"
 REGISTRO = Path(__file__).resolve().parent / "registro.json"
 INICIO = "2026-10-06"
@@ -80,9 +84,9 @@ def leer_inicio():
 
 def ficheros_del_repo():
     """Lo que hay en git aunque no esté en el disco (un clon parcial no baja las imágenes viejas)."""
-    r = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "jpg", "mp4"], cwd=RAIZ,
+    r = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "jpg", "mp4", "historias"], cwd=RAIZ,
                        capture_output=True, text=True, encoding="utf-8")
-    en_disco = {p.relative_to(RAIZ).as_posix() for d in ("jpg", "mp4") for p in (RAIZ / d).rglob("*.*")}
+    en_disco = {p.relative_to(RAIZ).as_posix() for d in ("jpg", "mp4", "historias") for p in (RAIZ / d).rglob("*.*")}
     return set(r.stdout.split("\n")) - {""} | en_disco
 
 
@@ -129,8 +133,9 @@ def leer_campana(ya):
         p = {"id": c["id"], "orden": ya + i + 1, "fecha": c["fecha"],
              "dia_semana": DIAS_ES[date.fromisoformat(c["fecha"]).weekday()], "hora": c["hora"],
              "audiencia": c["audiencia"], "tipo": c["tipo"], "archivos": c["archivos"]}
-        if c["tipo"] == "reel":
-            p["portada"] = c["portada"]
+        for campo in ("portada", "historias"):
+            if campo in c:
+                p[campo] = c[campo]
         p["caption"] = c["caption"]
         if c["tipo"] != "carrusel":
             p["archivo"] = c["archivos"][0]
@@ -152,7 +157,7 @@ def conservar(posts):
             p["parada"] = True
 
 
-def validar(posts, piezas, ficheros):
+def validar(posts, piezas, ficheros, ciclo=()):
     errores = []
     ids = [p["id"] for p in posts]
     if len(set(ids)) != len(ids):
@@ -162,17 +167,17 @@ def validar(posts, piezas, ficheros):
         errores.append(f"hay más de una publicación el {f}")
     for pid in sorted(set(piezas) - set(ids)):
         errores.append(f"{pid} está en pies-de-foto.txt pero no en ORDEN")
-    for p in posts:
+    for p in [*posts, *ciclo]:
         if p["tipo"] == "carrusel" and not (2 <= len(p["archivos"]) <= MAX_CARRUSEL):
             errores.append(f"{p['id']}: carrusel con {len(p['archivos'])} fotos (de 2 a {MAX_CARRUSEL})")
-        for a in p["archivos"] + ([p["portada"]] if "portada" in p else []):
+        for a in p["archivos"] + ([p["portada"]] if "portada" in p else []) + p.get("historias", []):
             if a not in ficheros:
                 errores.append(f"{p['id']}: no existe {a}")
         if len(p["caption"]) > 2200:
             errores.append(f"{p['id']}: caption de {len(p['caption'])} caracteres (limite 2200)")
         if len(re.findall(r"#\w", p["caption"])) > 30:
             errores.append(f"{p['id']}: más de 30 etiquetas")
-    return errores
+    return list(dict.fromkeys(errores))  # las del ciclo suelen estar también en el calendario
 
 
 if __name__ == "__main__":
@@ -182,12 +187,15 @@ if __name__ == "__main__":
     posts = construir(inicio, piezas)
     posts += leer_campana(len(posts))
     conservar(posts)
-    errores = validar(posts, piezas, ficheros)
+    ciclo = json.loads(CICLO.read_text(encoding="utf-8")) if CICLO.exists() else {"publicaciones": []}
+    errores = validar(posts, piezas, ficheros, ciclo["publicaciones"])
     DESTINO.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(posts)} publicaciones -> {DESTINO.name}, del {posts[0]['fecha']} al {posts[-1]['fecha']}")
     for p in posts:
         extra = f" · {len(p['archivos'])} fotos" if p["tipo"] == "carrusel" else ""
         print(f"  {p['fecha']} {p['dia_semana']:9s} {p['hora']}  {p['audiencia']:6s} {p['id']}{extra}")
+    if ciclo["publicaciones"]:
+        print(f"y desde el {ciclo['desde']}, los días libres, {len(ciclo['publicaciones'])} en bucle")
     if errores:
         print("\nAVISOS:")
         for e in errores:

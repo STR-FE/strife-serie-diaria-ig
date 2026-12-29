@@ -1,14 +1,16 @@
 # Publicación automática de STRIFE en Instagram
 
 **En marcha.** GitHub lanza `publicar.py` cada 15 minutos y publica, de verdad, lo que toque según `calendario.json` en
-`main`. Cómo pararlo, cambiar algo o renovar el token: [MANUAL.md](../MANUAL.md).
+`main` y, los días que ese deja libres, según `ciclo.json`, que da vueltas sin fin. Detrás de cada publicación pone sus
+imágenes en historias. Cómo pararlo, cambiar algo o renovar el token: [MANUAL.md](../MANUAL.md).
 
 - **Parar todo:** Actions › *Publicar serie diaria en Instagram* › **Disable workflow**.
-- **Parar una:** `"parada": true,` en su entrada de `calendario.json`, en `main`.
+- **Parar una:** `"parada": true,` en su entrada de `calendario.json` o de `ciclo.json`, en `main`.
 
 | Archivo | Qué hace |
 |---|---|
-| `campana-falta-uno.json` | La campaña de enero a junio de 2027: fecha, hora, ficheros y texto. |
+| `campana-falta-uno.json` | La campaña, del 30 de diciembre de 2026 al 14 de junio de 2027: fecha, hora, ficheros y texto. |
+| `ciclo.json` | La rueda: desde el 9 de febrero de 2027, 35 publicaciones que se repiten cada cinco semanas. |
 | `generar_calendario.py` | Junta la serie anterior (`../pies-de-foto.txt`) y la campaña en `calendario.json`, y lo valida. |
 | `calendario.json` | Todo lo que hay que publicar y lo ya publicado. |
 | `publicar.py` | Publica el que toca. `--dry-run` no llama a Instagram; `--prueba --id a,b` crea los contenedores y no publica. |
@@ -27,5 +29,7 @@
 - **Vídeos (reels):** MP4 con H.264, sonido AAC si lo lleva, el índice (`moov`) al principio y sin listas de edición, de 23 a
   60 imágenes por segundo, de 3 segundos a 15 minutos y 300 MB como mucho (GitHub no admite más de 100). La portada, JPEG de
   hasta 8 MB. No se puede poner música de la biblioteca de Instagram.
+- **Historias:** JPEG de 1080 × 1920, de una en una, solo en cuentas de empresa. Sin enlace, encuesta ni música: la API no
+  lo permite. Instagram tapa unos 250 píxeles por arriba y otros tantos por abajo.
 - **Texto:** 2.200 caracteres y 30 etiquetas como mucho.
 - Un contenedor sin publicar caduca a las 24 horas.

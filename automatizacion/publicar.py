@@ -5,10 +5,16 @@ El workflow lo ejecuta a menudo: publica el post mas antiguo cuya hora (Europe/M
 que no consta en el registro, uno por ejecucion. Si GitHub no corre a tiempo, el post sale tarde
 en la siguiente ejecucion, aunque sea al dia siguiente, en vez de perderse.
 
+El dia que no tiene nada en calendario.json sale lo que toque del ciclo (ciclo.json): una rueda que
+vuelve a empezar sola. De lo atrasado del ciclo solo se recupera lo de ayer.
+
 Imagen suelta: contenedor de medios y publicar. Carrusel: un contenedor por foto
 (is_carousel_item), un contenedor CAROUSEL con los hijos, y publicar. Reel: un contenedor REELS con
 el vídeo y su portada, que Instagram tarda unos minutos en procesar, y publicar.
 Las entradas con "parada": true se saltan.
+
+Detras de cada post salen en historias sus imagenes en vertical ("historias"), en orden: un contenedor
+STORIES por imagen. Si alguna falla, el post no se toca y se reintenta en las ejecuciones siguientes.
 
 --prueba crea los contenedores en Instagram y espera a que esten listos, sin publicar nada (caducan
 solos a las 24 horas). En GitHub solo se publica desde main; en otra rama, solo --prueba o --dry-run.
@@ -27,15 +33,23 @@ Variables de entorno necesarias:
   GRAPH_HOST        opcional, por defecto graph.instagram.com
 """
 import argparse, json, os, sys, time, urllib.parse, urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 CALENDARIO = AQUI / "calendario.json"
+CICLO = AQUI / "ciclo.json"
 REGISTRO = AQUI / "registro.json"
 MADRID = ZoneInfo("Europe/Madrid")
+DIAS_ES = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
+HISTORIAS_DURANTE = timedelta(hours=3)  # pasado ese rato ya no es la hora buena: las que falten se dejan
+OTRA_VUELTA = timedelta(days=20)  # un texto que salio antes es de la vuelta anterior del ciclo, que dura cinco semanas
 SOLO_PRUEBA = False  # lo enciende --prueba
+
+
+def ahora():
+    return datetime.now(MADRID)
 
 
 def comprobar_permiso():
@@ -82,6 +96,35 @@ def elegir_pendiente(posts, registro, ahora):
     return min(vencidos, key=lambda x: (x["fecha"], x["hora"]), default=None)
 
 
+def del_ciclo(ciclo, posts, desde, hasta):
+    """Lo que pone el ciclo entre esos dos dias: da vueltas sin fin, y el dia que ya tiene publicacion en
+    el calendario lo cede sin correr a las demas."""
+    lista, inicio = ciclo["publicaciones"], date.fromisoformat(ciclo["desde"])
+    ocupados = {p["fecha"] for p in posts if not p.get("parada")}
+    salida = []
+    for i in range(max((desde - inicio).days, 0), (hasta - inicio).days + 1):
+        dia = inicio + timedelta(days=i)
+        p = lista[i % len(lista)]
+        if dia.isoformat() not in ocupados:
+            salida.append({**p, "id": f"{p['id']}@{dia}", "fecha": dia.isoformat(), "dia_semana": DIAS_ES[dia.weekday()]})
+    return salida
+
+
+def leer_posts(desde, hasta):
+    """El calendario entero, y lo que pone el ciclo entre esos dos dias."""
+    posts = json.loads(CALENDARIO.read_text(encoding="utf-8"))
+    ciclo = json.loads(CICLO.read_text(encoding="utf-8")) if CICLO.exists() else None
+    return posts + (del_ciclo(ciclo, posts, desde, hasta) if ciclo else [])
+
+
+def dias_a_mirar(args):
+    """Los dias en que se mira el ciclo: el que se pide o, si no se pide ninguno, desde ayer (por si GitHub no corrio a su hora) hasta dentro de tres."""
+    pedidos = [args.fecha] if args.fecha else [i.split("@")[1] for i in (args.post_id or "").split(",") if "@" in i]
+    fechas = [date.fromisoformat(f.strip()) for f in pedidos]
+    hoy = ahora().date()
+    return (min(fechas), max(fechas)) if fechas else (hoy - timedelta(days=1), hoy + timedelta(days=3))
+
+
 def esperar(contenedor, token, etiqueta="contenedor", limite=100, cada=5):
     for _ in range(limite // cada):
         estado = api("GET", contenedor, {"fields": "status_code,status", "access_token": token})
@@ -96,25 +139,83 @@ def esperar(contenedor, token, etiqueta="contenedor", limite=100, cada=5):
 
 
 def ya_en_instagram(post, ig_user, token):
-    """El id en Instagram si una de las ultimas publicaciones lleva este mismo texto; None si no."""
+    """El id en Instagram si una publicacion reciente lleva este mismo texto; None si no."""
     try:
-        ultimas = api("GET", f"{ig_user}/media", {"fields": "id,caption", "limit": 15, "access_token": token})
+        ultimas = api("GET", f"{ig_user}/media", {"fields": "id,caption,timestamp", "limit": 15, "access_token": token})
     except SystemExit as e:  # sin poder mirar, manda el registro, como siempre
         print(f"  aviso: no se pudo mirar si ya estaba en Instagram ({e})")
         return None
     texto = " ".join(post["caption"].split())
-    return next((m["id"] for m in ultimas.get("data", []) if " ".join((m.get("caption") or "").split()) == texto), None)
+    return next((m["id"] for m in ultimas.get("data", []) if " ".join((m.get("caption") or "").split()) == texto
+                 and ahora() - datetime.fromisoformat(m["timestamp"]) < OTRA_VUELTA), None)
 
 
-def publicar(post, ensayo=False, prueba=False, repetir=False):
-    if not (ensayo or prueba):
-        comprobar_permiso()
+def credenciales(ensayo=False):
     ig_user = os.environ.get("IG_USER_ID") or "me"
     token = os.environ.get("IG_ACCESS_TOKEN")
     base = (os.environ.get("IMAGE_BASE_URL") or "").rstrip("/")
     faltan = [n for n, v in [("IG_ACCESS_TOKEN", token), ("IMAGE_BASE_URL", base)] if not v]
     if faltan and not ensayo:
         raise SystemExit("faltan variables de entorno: " + ", ".join(faltan))
+    return ig_user, token, base
+
+
+def historias_a_medias(posts, registro, momento):
+    """El post recien publicado al que le faltan historias; None si no hay."""
+    for x in posts:
+        fila = registro.get(x["id"], {})
+        if "publicado_en" in fila and len(fila.get("historias", [])) < len(x.get("historias", [])) \
+                and momento - datetime.fromisoformat(fila["publicado_en"]) < HISTORIAS_DURANTE:
+            return x
+    return None
+
+
+def historias_desde(post_id, ig_user, token):
+    """Las historias que hay en Instagram posteriores a ese post, por orden; ninguna si no se puede mirar."""
+    try:
+        salio = api("GET", post_id, {"fields": "timestamp", "access_token": token})["timestamp"]
+        activas = api("GET", f"{ig_user}/stories", {"fields": "id,timestamp", "access_token": token}).get("data", [])
+    except SystemExit as e:  # manda el registro, como con los posts
+        print(f"  aviso: no se pudo mirar que historias hay ({e})")
+        return []
+    return [h["id"] for h in sorted(activas, key=lambda h: h["timestamp"]) if h["timestamp"] > salio]
+
+
+def crear_historia(archivo, ig_user, token, base):
+    """El contenedor de una historia, ya listo para publicar."""
+    contenedor = api("POST", f"{ig_user}/media", {
+        "media_type": "STORIES", "image_url": f"{base}/{urllib.parse.quote(archivo)}", "access_token": token,
+    })["id"]
+    esperar(contenedor, token, "historia")
+    return contenedor
+
+
+def publicar_historias(post, registro):
+    """Saca en historias las imagenes del post, una detras de otra, y las va apuntando. Si Instagram falla,
+    el post ya esta publicado: se avisa y las que falten salen en la siguiente ejecucion."""
+    ig_user, token, base = credenciales()
+    fila = registro[post["id"]]
+    hechas = fila.setdefault("historias", [])
+    en_instagram = historias_desde(fila["post_id"], ig_user, token)[:len(post["historias"])]
+    if len(en_instagram) > len(hechas):
+        hechas[:] = en_instagram
+    try:
+        for archivo in post["historias"][len(hechas):]:
+            contenedor = crear_historia(archivo, ig_user, token, base)
+            hechas.append(api("POST", f"{ig_user}/media_publish", {
+                "creation_id": contenedor, "access_token": token,
+            })["id"])
+            guardar_registro(registro)
+            print(f"  en historias: {archivo}")
+    except SystemExit as e:
+        print(f"::warning::{post['id']}: {len(hechas)} de {len(post['historias'])} en historias. {e}")
+    guardar_registro(registro)
+
+
+def publicar(post, ensayo=False, prueba=False, repetir=False):
+    if not (ensayo or prueba):
+        comprobar_permiso()
+    ig_user, token, base = credenciales(ensayo)
 
     archivos = post.get("archivos") or [post["archivo"]]
     urls = [f"{base}/{urllib.parse.quote(a)}" for a in archivos]
@@ -125,6 +226,8 @@ def publicar(post, ensayo=False, prueba=False, repetir=False):
     if tipo == "reel":
         portada = f"{base}/{urllib.parse.quote(post['portada'])}"
         print(f"  portada: {portada}")
+    for a in post.get("historias", []):
+        print(f"  historia: {base}/{urllib.parse.quote(a)}")
     print(f"  caption: {post['caption'][:80]}{'...' if len(post['caption']) > 80 else ''}")
 
     if ensayo:
@@ -167,7 +270,9 @@ def publicar(post, ensayo=False, prueba=False, repetir=False):
         esperar(contenedor, token)
 
     if prueba:
-        print("  [prueba] contenedor FINISHED; no se publica")
+        for a in post.get("historias", []):
+            crear_historia(a, ig_user, token, base)
+        print("  [prueba] contenedores FINISHED; no se publica")
         return None
 
     publicado = api("POST", f"{ig_user}/media_publish", {
@@ -188,13 +293,16 @@ def main():
     p.add_argument("--force", action="store_true", help="publicar aunque ya conste en el registro")
     args = p.parse_args()
 
-    posts = json.loads(CALENDARIO.read_text(encoding="utf-8"))
+    posts = leer_posts(*dias_a_mirar(args))
     if args.prueba:
         SOLO_PRUEBA = True
         ids = [i.strip() for i in (args.post_id or "").split(",") if i.strip()]
         desconocidos = set(ids) - {x["id"] for x in posts}
         if not ids or desconocidos:
             raise SystemExit(f"--prueba necesita --id con ids del calendario; no existen: {sorted(desconocidos)}")
+        ig_user, token, _ = credenciales()
+        cuenta = api("GET", ig_user, {"fields": "account_type", "access_token": token})
+        print(f"cuenta de tipo {cuenta.get('account_type')} (por la API, las historias son solo para las BUSINESS)")
         for x in posts:
             if x["id"] in ids:
                 publicar(x, prueba=True)
@@ -205,26 +313,30 @@ def main():
         if not elegidos:
             raise SystemExit(f"no existe el id {args.post_id}")
     elif args.orden:
-        elegidos = [x for x in posts if x["orden"] == args.orden]
+        elegidos = [x for x in posts if x.get("orden") == args.orden]
     elif args.fecha:
         elegidos = [x for x in posts if x["fecha"] == args.fecha]
         if not elegidos:
             print(f"{args.fecha}: no hay post programado. Nada que hacer.")
             return 0
     else:
-        ahora = datetime.now(MADRID)
+        momento = ahora()
         registro = cargar_registro()
-        vencido = elegir_pendiente(posts, registro, ahora)
+        a_medias = historias_a_medias(posts, registro, momento)
+        if a_medias and not args.dry_run:
+            print(f"{a_medias['id']}: faltan historias")
+            publicar_historias(a_medias, registro)
+        vencido = elegir_pendiente(posts, registro, momento)
         siguientes = sorted((x for x in posts if x["id"] not in registro and not x.get("parada")), key=lambda x: (x["fecha"], x["hora"]))
         if not vencido and not (args.dry_run and siguientes):
             if siguientes:
                 s = siguientes[0]
-                print(f"ahora {ahora:%Y-%m-%d %H:%M}: el siguiente es {s['id']}, el {s['fecha']} a las {s['hora']}. Todavia no.")
+                print(f"ahora {momento:%Y-%m-%d %H:%M}: el siguiente es {s['id']}, el {s['fecha']} a las {s['hora']}. Todavia no.")
             else:
                 print("no queda nada por publicar.")
             return 0
         elegidos = [vencido or siguientes[0]]
-        if vencido and vencido["fecha"] != ahora.date().isoformat():
+        if vencido and vencido["fecha"] != momento.date().isoformat():
             print(f"atrasado: {vencido['id']} tocaba el {vencido['fecha']} a las {vencido['hora']}; sale ahora.")
 
     post = elegidos[0]
@@ -241,9 +353,11 @@ def main():
             "fecha_programada": post["fecha"],
             "archivos": post.get("archivos") or [post["archivo"]],
             "post_id": post_id,
-            "publicado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "publicado_en": ahora().astimezone(timezone.utc).isoformat(timespec="seconds"),
         }
         guardar_registro(registro)
+        if post.get("historias"):
+            publicar_historias(post, registro)
     return 0
 
 
