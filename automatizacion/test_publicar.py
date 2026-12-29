@@ -477,7 +477,8 @@ class Calendario(unittest.TestCase):
     def test_cada_dia_de_la_semana_tiene_su_hora(self):
         horas = {}
         for p in self.saldra:
-            if p["id"] not in ("hoy-hay-clase", "soy-yo"):  # llevan hora propia: enseñan clases de esa tarde
+            # Llevan hora propia: dos enseñan clases de esa tarde, y a las 21:00 del 31 de diciembre se está cenando.
+            if p["id"] not in ("hoy-hay-clase", "soy-yo") and p["fecha"] != "2026-12-31":
                 horas.setdefault(p["dia_semana"], set()).add(p["hora"])
         self.assertEqual({d: len(h) for d, h in horas.items()}, dict.fromkeys(publicar.DIAS_ES, 1))
 
