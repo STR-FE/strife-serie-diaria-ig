@@ -6,7 +6,13 @@ que no consta en el registro, uno por ejecucion. Si GitHub no corre a tiempo, el
 en la siguiente ejecucion, aunque sea al dia siguiente, en vez de perderse.
 
 Imagen suelta: contenedor de medios y publicar. Carrusel: un contenedor por foto
-(is_carousel_item), un contenedor CAROUSEL con los hijos, y publicar.
+(is_carousel_item), un contenedor CAROUSEL con los hijos, y publicar. Reel: un contenedor REELS con
+el vídeo y su portada, que Instagram tarda unos minutos en procesar, y publicar.
+Las entradas con "parada": true se saltan.
+
+--prueba crea los contenedores en Instagram y espera a que esten listos, sin publicar nada (caducan
+solos a las 24 horas). En GitHub solo se publica desde main; en otra rama, solo --prueba o --dry-run.
+
 Lleva un registro para no publicar dos veces el mismo dia.
 
 Usa "Instagram API con Instagram Login": host graph.instagram.com, no requiere
@@ -28,9 +34,21 @@ AQUI = Path(__file__).resolve().parent
 CALENDARIO = AQUI / "calendario.json"
 REGISTRO = AQUI / "registro.json"
 MADRID = ZoneInfo("Europe/Madrid")
+SOLO_PRUEBA = False  # lo enciende --prueba
+
+
+def comprobar_permiso():
+    """Corta si no se puede publicar: en modo prueba nunca, y en GitHub solo desde main."""
+    if SOLO_PRUEBA:
+        raise SystemExit("modo prueba: aqui no se publica")
+    ref = os.environ.get("GITHUB_REF")
+    if (ref or os.environ.get("GITHUB_ACTIONS")) and ref != "refs/heads/main":
+        raise SystemExit(f"solo se publica desde main, y esto corre en {ref}")
 
 
 def api(metodo, ruta, datos=None):
+    if "media_publish" in ruta:
+        comprobar_permiso()
     host = os.environ.get("GRAPH_HOST", "graph.instagram.com")
     version = os.environ.get("GRAPH_VERSION", "v25.0")
     url = f"https://{host}/{version}/{ruta}"
@@ -59,12 +77,12 @@ def guardar_registro(registro):
 def elegir_pendiente(posts, registro, ahora):
     """El post mas antiguo cuya hora ya paso y que no esta en el registro; None si no hay."""
     ya = ahora.strftime("%Y-%m-%d %H:%M")
-    vencidos = [x for x in posts if x["id"] not in registro and f"{x['fecha']} {x['hora']}" <= ya]
+    vencidos = [x for x in posts if x["id"] not in registro and not x.get("parada") and f"{x['fecha']} {x['hora']}" <= ya]
     return min(vencidos, key=lambda x: (x["fecha"], x["hora"]), default=None)
 
 
-def esperar(contenedor, token, etiqueta="contenedor"):
-    for _ in range(20):
+def esperar(contenedor, token, etiqueta="contenedor", limite=100, cada=5):
+    for _ in range(limite // cada):
         estado = api("GET", contenedor, {"fields": "status_code,status", "access_token": token})
         codigo = estado.get("status_code")
         if codigo == "FINISHED":
@@ -72,11 +90,13 @@ def esperar(contenedor, token, etiqueta="contenedor"):
         if codigo == "ERROR":
             raise SystemExit(f"  Instagram no pudo procesar el {etiqueta}: {estado.get('status')}")
         print(f"  esperando {etiqueta} ({codigo}) ...")
-        time.sleep(5)
-    raise SystemExit(f"  el {etiqueta} no llego a FINISHED en 100 segundos")
+        time.sleep(cada)
+    raise SystemExit(f"  el {etiqueta} no llego a FINISHED en {limite} segundos")
 
 
-def publicar(post, ensayo):
+def publicar(post, ensayo=False, prueba=False):
+    if not (ensayo or prueba):
+        comprobar_permiso()
     ig_user = os.environ.get("IG_USER_ID") or "me"
     token = os.environ.get("IG_ACCESS_TOKEN")
     base = (os.environ.get("IMAGE_BASE_URL") or "").rstrip("/")
@@ -89,7 +109,10 @@ def publicar(post, ensayo):
     tipo = post.get("tipo", "imagen")
     print(f"{post['id']} · {post['fecha']} {post['hora']} ({post['dia_semana']}) · {post['audiencia']} · {tipo}")
     for u in urls:
-        print(f"  imagen : {u}")
+        print(f"  {'video ' if tipo == 'reel' else 'imagen'} : {u}")
+    if tipo == "reel":
+        portada = f"{base}/{urllib.parse.quote(post['portada'])}"
+        print(f"  portada: {portada}")
     print(f"  caption: {post['caption'][:80]}{'...' if len(post['caption']) > 80 else ''}")
 
     if ensayo:
@@ -109,12 +132,26 @@ def publicar(post, ensayo):
             "media_type": "CAROUSEL", "children": ",".join(hijos),
             "caption": post["caption"], "access_token": token,
         })["id"]
+    elif tipo == "reel":
+        contenedor = api("POST", f"{ig_user}/media", {
+            "media_type": "REELS", "video_url": urls[0], "cover_url": portada,
+            "share_to_feed": "true", "caption": post["caption"], "access_token": token,
+        })["id"]
+    elif tipo != "imagen":
+        raise SystemExit(f"  no se publicar el tipo {tipo}")
     else:
         contenedor = api("POST", f"{ig_user}/media", {
             "image_url": urls[0], "caption": post["caption"], "access_token": token,
         })["id"]
     print(f"  contenedor creado: {contenedor}")
-    esperar(contenedor, token)
+    if tipo == "reel":
+        esperar(contenedor, token, "video", limite=600, cada=20)
+    else:
+        esperar(contenedor, token)
+
+    if prueba:
+        print("  [prueba] contenedor FINISHED; no se publica")
+        return None
 
     publicado = api("POST", f"{ig_user}/media_publish", {
         "creation_id": contenedor, "access_token": token,
@@ -124,15 +161,28 @@ def publicar(post, ensayo):
 
 
 def main():
+    global SOLO_PRUEBA
     p = argparse.ArgumentParser()
     p.add_argument("--fecha", help="AAAA-MM-DD; por defecto hoy en Europe/Madrid")
     p.add_argument("--orden", type=int, help="publicar la publicacion n de la serie (1-49), sin mirar la hora")
-    p.add_argument("--id", dest="post_id", help="publicar por id (p. ej. guia-clases, dia-07), sin mirar la hora")
+    p.add_argument("--id", dest="post_id", help="publicar por id (p. ej. guia-clases, dia-07), sin mirar la hora; con --prueba, varios separados por comas")
+    p.add_argument("--prueba", action="store_true", help="crea los contenedores en Instagram sin publicar nada")
     p.add_argument("--dry-run", action="store_true", help="ensayo: muestra que haria sin publicar")
     p.add_argument("--force", action="store_true", help="publicar aunque ya conste en el registro")
     args = p.parse_args()
 
     posts = json.loads(CALENDARIO.read_text(encoding="utf-8"))
+    if args.prueba:
+        SOLO_PRUEBA = True
+        ids = [i.strip() for i in (args.post_id or "").split(",") if i.strip()]
+        desconocidos = set(ids) - {x["id"] for x in posts}
+        if not ids or desconocidos:
+            raise SystemExit(f"--prueba necesita --id con ids del calendario; no existen: {sorted(desconocidos)}")
+        for x in posts:
+            if x["id"] in ids:
+                publicar(x, prueba=True)
+        print(f"prueba terminada: {len(ids)} listas, ninguna publicada.")
+        return 0
     if args.post_id:
         elegidos = [x for x in posts if x["id"] == args.post_id]
         if not elegidos:
@@ -148,7 +198,7 @@ def main():
         ahora = datetime.now(MADRID)
         registro = cargar_registro()
         vencido = elegir_pendiente(posts, registro, ahora)
-        siguientes = sorted((x for x in posts if x["id"] not in registro), key=lambda x: (x["fecha"], x["hora"]))
+        siguientes = sorted((x for x in posts if x["id"] not in registro and not x.get("parada")), key=lambda x: (x["fecha"], x["hora"]))
         if not vencido and not (args.dry_run and siguientes):
             if siguientes:
                 s = siguientes[0]

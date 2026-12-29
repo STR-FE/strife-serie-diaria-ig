@@ -2,17 +2,31 @@
 
 Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 
-> **▶ EN MARCHA desde el 6 de octubre de 2026.** 50 publicaciones, una al día, hasta el 24 de noviembre.
-> Para pausarla: pestaña **Actions** › *Publicar serie diaria en Instagram* › **Disable workflow**.
+> **▶ EN MARCHA.** Publica solo y de verdad. La primera serie (53 publicaciones) terminó el 27 de noviembre de 2026.
+> Ahora sale la campaña **«Falta uno»**: una al día desde el 4 de enero de 2027 hasta el 19 de febrero, y tres más
+> en su fecha (8 de marzo, 19 de marzo y 14 de junio).
+
+## Parar
+
+- **La serie entera:** pestaña **Actions** › *Publicar serie diaria en Instagram* › **Disable workflow**. Para seguir,
+  *Enable workflow*. Ojo: al reactivarla salen las atrasadas, de una en una cada pocos minutos.
+- **Una publicación:** en `automatizacion/calendario.json`, en `main`, añade `"parada": true,` debajo de su `"id"`.
+  Para que salga, cámbiale antes la fecha en `campana-falta-uno.json` si ya ha pasado (en cuanto se quita la marca, una
+  fecha pasada sale al momento), regenera y quita la marca.
+- **Una ya publicada** se borra desde Instagram. Aquí no hace falta tocar nada: no se repite.
+
+Una entrada con la fecha pasada que llega a `main` **sale al momento**. Y si una publicación falla, la siguiente espera
+detrás: se arregla o se para.
 
 ## 1. La cadena
 
 | Pieza | Qué hace |
 |---|---|
-| `pies-de-foto.txt` | **Lo que escribes tú.** El texto de los 29 posts (`DÍA N`) y de los 21 carruseles (`CARRUSEL`, con su `Id:`). |
-| `automatizacion/generar_calendario.py` | **El que ordena.** `ORDEN` dice qué sale cada día y para qué público; `HORAS` dice a qué hora según el público y el día de la semana. |
-| `automatizacion/calendario.json` | **El plan.** Fecha, hora, imágenes y texto de cada publicación. No se edita a mano: se regenera. |
-| `automatizacion/publicar.py` | **El que publica.** Si hoy hay post, ya es su hora y no consta en el registro, lo publica. |
+| `automatizacion/campana-falta-uno.json` | **La campaña de ahora.** Fecha, hora, ficheros y texto de cada publicación. Las imágenes están en `jpg/<id>/` y los vídeos, con su portada, en `mp4/`. |
+| `pies-de-foto.txt` | La serie anterior. El texto de los 29 posts (`DÍA N`) y de los 21 carruseles (`CARRUSEL`, con su `Id:`). |
+| `automatizacion/generar_calendario.py` | **El que ordena.** Junta la serie anterior (`ORDEN` y `HORAS`) y la campaña. No toca lo ya publicado ni lo parado. |
+| `automatizacion/calendario.json` | **El plan.** Fecha, hora, imágenes y texto de cada publicación. No se edita a mano, salvo para parar una publicación: se regenera. |
+| `automatizacion/publicar.py` | **El que publica.** Si hay post, ya es su hora y no consta en el registro, lo publica. Imagen, carrusel o vídeo (reel, que sale también en el perfil). |
 | `automatizacion/registro.json` | **La memoria.** Lo ya publicado, para no repetirlo nunca. Lo escribe el workflow. |
 | `.github/workflows/publicar-instagram.yml` | **El despertador.** Corre en GitHub cada 15 minutos; no depende de ningún ordenador. |
 | `.github/workflows/renovar-token.yml` | **El token.** Los días 1 y 20 comprueba que el token se puede renovar (ver §5). |
@@ -25,16 +39,18 @@ no la mueve. GitHub retrasa y se salta muchas ejecuciones del cron (hay días co
 puede salir tarde: `publicar.py` publica siempre el más antiguo que ya pasó su hora y no está en el registro, uno por
 ejecución, aunque sea al día siguiente. Ninguno se pierde.
 
-| Público | L-V | Sábado | Domingo |
-|---|---|---|---|
-| Quien entrena (`alumno`, `marca`) | 21:30 | 19:00 | 20:30 |
-| Quien dirige un centro (`centro`) | 14:00 | 19:00 | 20:30 |
+La campaña «Falta uno» sale a la hora con más seguidores conectados, leída el 29 de diciembre de 2026 en el panel de
+Instagram (Panel para profesionales › Estadísticas › «Momentos de más actividad»), con 198 seguidores:
 
-Contrastadas el 22 de diciembre de 2026 con el panel de Instagram (Panel para profesionales >
-Insights > «Momentos de más actividad»), con 156 seguidores. Ese día la API (`medir_audiencia.py`)
-seguía devolviendo `online_followers` vacío: para revisarlas, mira el panel y cambia `HORAS`.
+| L, M, X, V | Jueves | Sábado y domingo |
+|---|---|---|
+| 21:00 | 12:00 | 18:00 |
 
-## 3. El orden
+Cuatro llevan hora propia por lo que enseñan: `hoy-hay-clase` y `soy-yo`, a las 12:00; `video-profe` y `tu-profe`, a las
+21:00. La API (`medir_audiencia.py`) sigue devolviendo vacía la hora de conexión: para revisarlas, mira el panel. Las horas
+de la serie anterior están en `HORAS`, en `generar_calendario.py`.
+
+## 3. El orden de la serie anterior
 
 Primero qué es y cómo se entra; luego el día a día (clases y asistencia), el dinero, el atleta (sparring, cuerpo,
 ranking, perfil), el coach (parte y seguimiento) y la gestión fina (miembros, permisos, ajustes). Un post suelto
@@ -44,17 +60,19 @@ presenta una idea y la guía de al lado la enseña paso a paso. Los cierres de m
 
 | Qué | Dónde | Cómo |
 |---|---|---|
-| Orden o público | `ORDEN` en `generar_calendario.py` | mover filas |
-| Horas | `HORAS` en `generar_calendario.py` | una lista de 7 por público |
-| Textos y hashtags | `pies-de-foto.txt` | respeta `Pie:`, `Tags:` e `Id:` |
-| Fecha de inicio | ningún fichero | `python3 automatizacion/generar_calendario.py 2026-10-06` |
+| Fecha, hora o texto de la campaña | `campana-falta-uno.json` | cambiar el campo y regenerar |
+| Orden o público de la serie anterior | `ORDEN` en `generar_calendario.py` | mover filas |
+| Horas de la serie anterior | `HORAS` en `generar_calendario.py` | una lista de 7 por público |
+| Textos de la serie anterior | `pies-de-foto.txt` | respeta `Pie:`, `Tags:` e `Id:` |
 
-**Regla:** cambies lo que cambies, regenera con la fecha de inicio real (`2026-10-06`) y sube. Quien publica es
+**Regla:** cambies lo que cambies, regenera (`python3 automatizacion/generar_calendario.py`), pasa las
+pruebas (`cd automatizacion && python3 -m unittest`) y sube a `main`. Quien publica es
 GitHub: lo que no está subido no existe. Lo ya publicado no se repite aunque cambie el orden (va por `id`).
 
 ## 5. El token
 
-Dura 60 días; el actual caduca el **5 de diciembre de 2026**. Para renovarlo sin que salga en claro:
+Dura 60 días y se renueva solo los días 1 y 20 de cada mes: el 20 de diciembre de 2026 quedó hasta el **18 de febrero de
+2027**. Mira que *Renovar token de Instagram* salga en verde. Para guardar uno nuevo a mano sin que salga en claro:
 
 ```bash
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out tok.key
@@ -75,9 +93,13 @@ un correo o un commit.
 |---|---|
 | ver qué saldría hoy | `cd automatizacion && python3 publicar.py --dry-run` |
 | ver un post concreto | `python3 publicar.py --id guia-clases --dry-run` |
-| publicar uno a mano, ya | Actions › *Run workflow* › `id` y `dry_run` desmarcado |
+| probar de verdad con Instagram, sin publicar | Actions › *Run workflow* › la rama, `id` (varios, separados por comas) y `prueba` marcado |
+| publicar uno a mano, ya | Actions › *Run workflow* en `main` › `id` y `dry_run` desmarcado |
 
-## 7. Las imágenes
+El modo prueba pasa las pruebas, crea los contenedores en Instagram con los ficheros de esa rama, espera a que estén listos y
+ahí se queda; caducan solos a las 24 horas. Desde una rama que no sea `main` no se puede publicar.
+
+## 7. Las imágenes de la serie anterior
 
 Todas salen de capturas reales de la app 1.4.1 en **Villalba Fighting Co.** con alumnos ficticios; nada de JGS. La
 excepción es `guia-lista-foto` (app 1.5.4): la foto de grupo que se analiza es de una clase de JGS, elegida por Jaime; los

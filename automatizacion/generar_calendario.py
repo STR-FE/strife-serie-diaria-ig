@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Convierte pies-de-foto.txt en calendario.json siguiendo ORDEN.
+"""Convierte pies-de-foto.txt y campana-falta-uno.json en calendario.json.
 
 Serie: posts de imagen y carruseles paso a paso, uno al día desde la fecha de inicio,
 en el orden de ORDEN y a la hora que toca según el público y el día de la semana.
 
-  python3 generar_calendario.py 2026-10-06        (o FECHA_INICIO=2026-10-06)
+Detrás va la campaña «Falta uno» (campana-falta-uno.json), que ya trae la fecha y la hora de cada
+publicación. Lo que esté marcado con "parada": true en calendario.json sigue parado al regenerar,
+y lo ya publicado no se toca.
+
+  python3 generar_calendario.py        (la serie empezó el 2026-10-06; otra fecha, como argumento)
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 from datetime import date, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = RAIZ / "pies-de-foto.txt"
+CAMPANA = Path(__file__).resolve().parent / "campana-falta-uno.json"
 DESTINO = Path(__file__).resolve().parent / "calendario.json"
+REGISTRO = Path(__file__).resolve().parent / "registro.json"
+INICIO = "2026-10-06"
+MAX_CARRUSEL = 10
 DIAS_ES = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 
 # Horas (Europe/Madrid) por público y día. Quien entrena mira Instagram al salir de la clase
@@ -63,16 +71,22 @@ def campo(cuerpo, nombre):
 
 
 def leer_inicio():
-    crudo = (sys.argv[1] if len(sys.argv) > 1 else "") or os.environ.get("FECHA_INICIO", "")
-    if not crudo:
-        raise SystemExit("indica la fecha de inicio: python3 generar_calendario.py AAAA-MM-DD")
+    crudo = (sys.argv[1] if len(sys.argv) > 1 else "") or os.environ.get("FECHA_INICIO", "") or INICIO
     try:
         return date.fromisoformat(crudo.strip())
     except ValueError:
         raise SystemExit(f"fecha no valida: {crudo!r} — usa el formato AAAA-MM-DD")
 
 
-def leer_piezas():
+def ficheros_del_repo():
+    """Lo que hay en git aunque no esté en el disco (un clon parcial no baja las imágenes viejas)."""
+    r = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "jpg", "mp4"], cwd=RAIZ,
+                       capture_output=True, text=True, encoding="utf-8")
+    en_disco = {p.relative_to(RAIZ).as_posix() for d in ("jpg", "mp4") for p in (RAIZ / d).rglob("*.*")}
+    return set(r.stdout.split("\n")) - {""} | en_disco
+
+
+def leer_piezas(ficheros):
     texto = FUENTE.read_text(encoding="utf-8")
     piezas = {}
     for m in re.finditer(r"^D[ÍI]A\s+(\d+)\s*·\s*(.+?)$([\s\S]*?)(?=^D[ÍI]A\s|^CARRUSEL|\Z)", texto, re.MULTILINE):
@@ -88,8 +102,8 @@ def leer_piezas():
         pid, pie, tags = campo(cuerpo, "Id"), campo(cuerpo, "Pie"), campo(cuerpo, "Tags") or ""
         if not (pid and pie):
             raise SystemExit(f"carrusel sin Id o sin Pie: {m.group(1)}")
-        archivos = sorted((RAIZ / "jpg" / pid).glob("*.jpg"))
-        piezas[pid] = {"tipo": "carrusel", "archivos": [f"jpg/{pid}/{a.name}" for a in archivos],
+        archivos = sorted(f for f in ficheros if re.fullmatch(rf"jpg/{re.escape(pid)}/[^/]+\.jpg", f))
+        piezas[pid] = {"tipo": "carrusel", "archivos": archivos,
                        "caption": f"{pie}\n\n{tags}".strip()}
     return piezas
 
@@ -108,30 +122,68 @@ def construir(inicio, piezas):
     return posts
 
 
-def validar(posts, piezas):
+def leer_campana(ya):
+    """Las publicaciones de la campaña, por fecha y numeradas a continuación de las `ya` que hay."""
+    posts = []
+    for i, c in enumerate(sorted(json.loads(CAMPANA.read_text(encoding="utf-8")), key=lambda c: c["fecha"])):
+        p = {"id": c["id"], "orden": ya + i + 1, "fecha": c["fecha"],
+             "dia_semana": DIAS_ES[date.fromisoformat(c["fecha"]).weekday()], "hora": c["hora"],
+             "audiencia": c["audiencia"], "tipo": c["tipo"], "archivos": c["archivos"]}
+        if c["tipo"] == "reel":
+            p["portada"] = c["portada"]
+        p["caption"] = c["caption"]
+        if c["tipo"] != "carrusel":
+            p["archivo"] = c["archivos"][0]
+        posts.append(p)
+    return posts
+
+
+def conservar(posts):
+    """Lo ya publicado se queda como estaba en el calendario, y lo parado, parado."""
+    if not DESTINO.exists():
+        return
+    antes = {p["id"]: p for p in json.loads(DESTINO.read_text(encoding="utf-8"))}
+    publicado = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else {}
+    for i, p in enumerate(posts):
+        viejo = antes.get(p["id"], {})
+        if p["id"] in publicado and viejo:
+            posts[i] = viejo
+        elif viejo.get("parada"):
+            p["parada"] = True
+
+
+def validar(posts, piezas, ficheros):
     errores = []
     ids = [p["id"] for p in posts]
     if len(set(ids)) != len(ids):
-        errores.append("hay ids repetidos en ORDEN")
+        errores.append("hay ids repetidos")
+    fechas = [p["fecha"] for p in posts]
+    for f in sorted({f for f in fechas if fechas.count(f) > 1}):
+        errores.append(f"hay más de una publicación el {f}")
     for pid in sorted(set(piezas) - set(ids)):
         errores.append(f"{pid} está en pies-de-foto.txt pero no en ORDEN")
     for p in posts:
-        if p["tipo"] == "carrusel" and not (2 <= len(p["archivos"]) <= 10):
-            errores.append(f"{p['id']}: carrusel con {len(p['archivos'])} fotos (Instagram: 2-10)")
-        for a in p["archivos"]:
-            if not (RAIZ / a).exists():
+        if p["tipo"] == "carrusel" and not (2 <= len(p["archivos"]) <= MAX_CARRUSEL):
+            errores.append(f"{p['id']}: carrusel con {len(p['archivos'])} fotos (de 2 a {MAX_CARRUSEL})")
+        for a in p["archivos"] + ([p["portada"]] if "portada" in p else []):
+            if a not in ficheros:
                 errores.append(f"{p['id']}: no existe {a}")
         if len(p["caption"]) > 2200:
             errores.append(f"{p['id']}: caption de {len(p['caption'])} caracteres (limite 2200)")
+        if len(re.findall(r"#\w", p["caption"])) > 30:
+            errores.append(f"{p['id']}: más de 30 etiquetas")
     return errores
 
 
 if __name__ == "__main__":
     inicio = leer_inicio()
-    piezas = leer_piezas()
+    ficheros = ficheros_del_repo()
+    piezas = leer_piezas(ficheros)
     posts = construir(inicio, piezas)
-    errores = validar(posts, piezas)
-    DESTINO.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    posts += leer_campana(len(posts))
+    conservar(posts)
+    errores = validar(posts, piezas, ficheros)
+    DESTINO.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(posts)} publicaciones -> {DESTINO.name}, del {posts[0]['fecha']} al {posts[-1]['fecha']}")
     for p in posts:
         extra = f" · {len(p['archivos'])} fotos" if p["tipo"] == "carrusel" else ""
