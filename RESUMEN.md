@@ -55,6 +55,6 @@ el secreto cifrado de punta a punta: nunca apareció en claro. Cómo repetirlo: 
 - **Datos de prueba en producción.** Los datos que se sembraron en el centro de pruebas para las capturas siguen
   ahí. Se borran con los scripts de limpieza de `strife-marketing/serie-v2/` (`serie_v2_clean.sql` y luego
   `reel/mi-5/mi5_clean.sql`). No afecta a la serie: las imágenes ya están aquí.
-- **Horas reales.** Cuando la cuenta pase de ~100 seguidores, medirlas con `medir_audiencia.py` y ajustar `HORAS`.
+- **Horas reales.** Hecho el 30 de diciembre de 2026: se miden solas cada día (MANUAL.md §2 bis).
 - **Token.** Volver a renovarlo antes del 5 de diciembre si la serie sigue.
 - **Rama `serie-v2-capturas` de `strife-marketing`.** Sin mergear.

@@ -42,6 +42,8 @@ detrás: se arregla o se para.
 | `automatizacion/publicar.py` | **El que publica.** Si hay post, ya es su hora y no consta en el registro, lo publica: imagen, carrusel o vídeo (reel, que sale también en el perfil). Detrás pone sus imágenes en historias, en orden. Si alguna falla, sale un aviso en Actions y lo reintenta en las ejecuciones de las tres horas siguientes. |
 | `automatizacion/registro.json` | **La memoria.** Lo ya publicado, para no repetirlo nunca. Lo escribe el workflow. Y si no llegara a guardarse, `publicar.py` mira antes en Instagram si el texto ya está publicado. |
 | `.github/workflows/publicar-instagram.yml` | **El despertador.** Corre en GitHub cada 15 minutos; no depende de ningún ordenador. |
+| `automatizacion/medir_audiencia.py` | **El que mide.** Se trae por la API todo lo que da Instagram: personas, vistas, guardados y compartidos de cada publicación; en los vídeos, cuánto se ven y cuántos se van antes de tres segundos; las historias; quién sigue la cuenta y a qué hora se conecta (ver §2 bis). |
+| `.github/workflows/medir-audiencia.yml` | **Cuándo mide.** Una vez al día, detrás del que publica, y otra justo antes de que caduquen las historias. No toca nada de lo que se publica. |
 | `.github/workflows/renovar-token.yml` | **El token.** Los días 1 y 20 comprueba que el token se puede renovar (ver §5). |
 
 ## 2. Las horas
@@ -52,16 +54,32 @@ no la mueve. GitHub retrasa y se salta muchas ejecuciones del cron (hay días co
 puede salir tarde: `publicar.py` publica siempre el más antiguo que ya pasó su hora y no está en el registro, uno por
 ejecución, aunque sea al día siguiente. Ninguno se pierde.
 
-La campaña «Falta uno» y la rueda salen a la hora con más seguidores conectados, leída el 29 de diciembre de 2026 en el panel de
-Instagram (Panel para profesionales › Estadísticas › «Momentos de más actividad»), con 198 seguidores:
+La campaña «Falta uno» y la rueda salen a la hora con más seguidores conectados: media de cuatro semanas leída por la API el 30 de
+diciembre de 2026, con 160 seguidores.
 
-| L, M, X, V | Jueves | Sábado y domingo |
+| De lunes a viernes | Sábado | Domingo |
 |---|---|---|
-| 21:00 | 12:00 | 18:00 |
+| 21:00 | 18:00 | 19:00 |
 
-Dos llevan hora propia por lo que enseñan: `hoy-hay-clase` y `soy-yo`, a las 12:00. La API (`medir_audiencia.py`) sigue
-devolviendo vacía la hora de conexión: para revisarlas, mira el panel. Las horas de la serie anterior están en `HORAS`, en
-`generar_calendario.py`.
+Tres llevan hora propia, a las 12:00: `hoy-hay-clase` y `soy-yo`, por lo que enseñan, y la del 31 de diciembre, porque a las 21:00 es la
+cena de Nochevieja. Las horas se cambian en `publicaciones.mjs` (`HORA`), y las de la serie anterior, en `HORAS`, en `generar_calendario.py`.
+
+## 2 bis. Los datos
+
+```bash
+python automatizacion/medir_audiencia.py --leer
+```
+
+Enseña lo último que se ha medido y marca el día en que el calendario publica a una hora floja. Hace falta la clave, que está en
+`~/.config/roll_lab/instagram-medidas.clave`, y en Windows, `python -m pip install tzdata` una vez.
+
+- Este repositorio es público, y las cifras de la cuenta no. Por eso se guardan cifradas en la rama `medidas` y el registro de Actions no
+  las enseña. La misma clave está en el secreto `MEDIDAS_CLAVE`; si se pierde, se pierde lo guardado.
+- Medir ahora mismo: Actions › «Medir audiencia» › Run workflow.
+- Instagram no da el tiempo de visualización de los carruseles ni de las historias, solo el de los vídeos. Tampoco dice qué imagen de un
+  carrusel se ve más ni por qué etiqueta llegó alguien.
+- Los datos de una historia desaparecen a las 24 horas: lo que no se mida antes no se recupera.
+- `online_followers` empieza a contar a medianoche de California: el guion ya lo pasa a la hora de Madrid.
 
 ## 3. El orden de la serie anterior
 

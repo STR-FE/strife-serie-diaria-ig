@@ -16,7 +16,8 @@ imágenes en historias. Cómo pararlo, cambiar algo o renovar el token: [MANUAL.
 | `publicar.py` | Publica el que toca. `--dry-run` no llama a Instagram; `--prueba --id a,b` crea los contenedores y no publica. |
 | `registro.json` | Lo ya publicado, para no repetirlo. Lo escribe el flujo. |
 | `test_publicar.py` | Pruebas sin red: `python3 -m unittest` (en Windows hace falta `pip install tzdata`). |
-| `medir_audiencia.py` | Alcance de cada publicación. La hora de conexión de los seguidores la devuelve vacía. |
+| `medir_audiencia.py` | Todo lo que da la API sobre publicaciones, vídeos, historias, público y horas. `--leer` enseña lo último guardado (rama `medidas`, cifrado). Ver MANUAL.md §2 bis. |
+| `test_medir.py` | Las pruebas del medidor, también sin red. |
 | `refrescar_token.py` | Renueva el token a mano. |
 
 ## Lo que pide Instagram

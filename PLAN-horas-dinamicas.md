@@ -1,6 +1,10 @@
 # Plan: horas de publicación dinámicas (a partir de ~100 seguidores)
 
-Estado a 7 de octubre de 2026: **sin ejecutar**. Se activa cuando la cuenta llegue a ~100 seguidores.
+Estado a 30 de diciembre de 2026: **las horas ya se miden solas** (MANUAL.md §2 bis) y se han ajustado a mano una vez. Lo que no se ha
+hecho es que el calendario se cambie solo: con 160 seguidores, entre la mejor hora y la segunda hay dos o tres personas de diferencia, y
+no compensa. `medir_audiencia.py --leer` avisa cuando una hora se queda claramente atrás.
+
+Lo de abajo es el plan original, del 7 de octubre.
 
 ## Por qué esperar
 
