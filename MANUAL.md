@@ -5,6 +5,9 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 > **▶ EN MARCHA.** Publica solo y de verdad. La primera serie (53 publicaciones) terminó el 27 de noviembre de 2026.
 > Ahora sale la campaña **«Falta uno»**: una al día desde el 4 de enero de 2027 hasta el 19 de febrero, y tres más
 > en su fecha (8 de marzo, 19 de marzo y 14 de junio).
+>
+> **Los cinco vídeos están parados** desde el 29 de diciembre de 2026: siguen en el calendario, pero no salen. Sus días
+> (10, 14, 17 y 26 de enero y 1 de febrero) quedan sin publicación.
 
 ## Parar
 

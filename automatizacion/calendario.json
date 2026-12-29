@@ -1152,7 +1152,8 @@
     ],
     "portada": "mp4/video-ronda.jpg",
     "caption": "Cinco minutos no duran lo mismo para todos.\n\n¿Tú eres el de arriba o el de abajo?\n\nSTRIFE, la app para gimnasios de artes marciales. Para los alumnos es gratis.\n\n#bjj #judo #mma",
-    "archivo": "mp4/video-ronda.mp4"
+    "archivo": "mp4/video-ronda.mp4",
+    "parada": true
   },
   {
     "id": "falta-uno",
@@ -1213,7 +1214,8 @@
     ],
     "portada": "mp4/video-profe.jpg",
     "caption": "Dieciocho minutos. ¿A quién llamas?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo",
-    "archivo": "mp4/video-profe.mp4"
+    "archivo": "mp4/video-profe.mp4",
+    "parada": true
   },
   {
     "id": "hoy-vamos-suave",
@@ -1257,7 +1259,8 @@
     ],
     "portada": "mp4/video-ratas.jpg",
     "caption": "Todos los gimnasios tienen un padre que «solo venía a traerlo».\n\nMándaselo.\n\nSTRIFE, la app para gimnasios de artes marciales. Las familias reservan la clase y firman los papeles desde el móvil, gratis.\n¿El tuyo aún no la tiene? Enséñasela al profe.\n\n#bjj #jiujitsu #artesmarciales",
-    "archivo": "mp4/video-ratas.mp4"
+    "archivo": "mp4/video-ratas.mp4",
+    "parada": true
   },
   {
     "id": "el-lunes-vuelvo",
@@ -1389,7 +1392,8 @@
     ],
     "portada": "mp4/video-audio.jpg",
     "caption": "Lo has escuchado entero, por si acaso.\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #boxeo",
-    "archivo": "mp4/video-audio.mp4"
+    "archivo": "mp4/video-audio.mp4",
+    "parada": true
   },
   {
     "id": "vendo-kimono",
@@ -1477,7 +1481,8 @@
     ],
     "portada": "mp4/video-escribiendo.jpg",
     "caption": "¿Le escribes tú?\n\nSTRIFE, la app para llevar tu gimnasio de artes marciales.\n¿Cuántos alumnos sois? Hasta 35, gratis: escríbenos y te lo activamos. Con más, siempre 14,99 € al mes.\n\n#bjj #mma #artesmarciales",
-    "archivo": "mp4/video-escribiendo.mp4"
+    "archivo": "mp4/video-escribiendo.mp4",
+    "parada": true
   },
   {
     "id": "no-quiero-ir",
