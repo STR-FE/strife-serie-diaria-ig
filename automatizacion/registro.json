@@ -793,5 +793,24 @@
       "18109760699639425",
       "18053724410684624"
     ]
+  },
+  "la-saben-seis": {
+    "fecha_programada": "2026-12-30",
+    "archivos": [
+      "jpg/la-saben-seis/01.jpg",
+      "jpg/la-saben-seis/02.jpg",
+      "jpg/la-saben-seis/03.jpg",
+      "jpg/la-saben-seis/04.jpg",
+      "jpg/la-saben-seis/05.jpg"
+    ],
+    "post_id": "18113790428260412",
+    "publicado_en": "2026-12-30T17:46:36+00:00",
+    "historias": [
+      "18001696209098346",
+      "18097537814702819",
+      "18097292144506415",
+      "17964952635053597",
+      "18227211982355305"
+    ]
   }
 }
