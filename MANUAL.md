@@ -5,10 +5,10 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 > **▶ EN MARCHA.** Publica solo y de verdad, **una al día, sin huecos y sin fin**, y cada publicación sale también
 > entera **en historias**, justo detrás. La primera serie (53 publicaciones) terminó el 27 de noviembre de 2026.
 >
-> Ahora va la campaña **«Falta uno»**: desde el 30 de diciembre de 2026 hasta el 8 de febrero de 2027, cada una en su día
-> (`calendario.json`). Desde el 9 de febrero, **la rueda** (`ciclo.json`): 35 publicaciones que dan vueltas en el mismo
-> orden. Son cinco semanas justas, así que cada una cae siempre en el mismo día de la semana. Cuatro más tienen su fecha,
-> y ese día mandan sobre la rueda: 12 de febrero, 8 de marzo, 19 de marzo y 14 de junio.
+> Ahora va la campaña **«Falta uno»**: desde el 30 de diciembre de 2026 hasta el 22 de febrero de 2027, cada una en su día
+> (`calendario.json`). Desde el 23 de febrero, **la rueda** (`ciclo.json`): 49 publicaciones que dan vueltas en el mismo
+> orden. Son siete semanas justas, así que cada una cae siempre en el mismo día de la semana. Tres más tienen su fecha,
+> y ese día mandan sobre la rueda: 8 de marzo, 19 de marzo y 14 de junio.
 >
 > **Los cinco vídeos están parados** desde el 29 de diciembre de 2026 y ya no están en el calendario; los ficheros siguen en
 > `mp4/`. El de las ratas, `mp4/video-ratas.mp4`, es aquí una versión anterior: la buena es
@@ -22,7 +22,7 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 - **Las historias:** quita `"historias"` de las publicaciones que no las quieras (`calendario.json` y `ciclo.json`). El post sale igual.
 - **Una publicación:** en `automatizacion/calendario.json`, en `main`, añade `"parada": true,` debajo de su `"id"`.
   Para que salga, cámbiale antes la fecha en `campana-falta-uno.json` si ya ha pasado (en cuanto se quita la marca, una
-  fecha pasada sale al momento), regenera y quita la marca. Desde el 9 de febrero, ese día lo ocupa la rueda.
+  fecha pasada sale al momento), regenera y quita la marca. Desde el 23 de febrero, ese día lo ocupa la rueda.
 - **Una de la rueda:** lo mismo en `ciclo.json`: su día se queda vacío y las demás siguen en el suyo. No la borres de la
   lista: las de detrás se correrían un día, y «La lavadora» dice «hoy es domingo». Se puede cambiar por otra en su sitio.
 - **Una ya publicada** se borra desde Instagram. Aquí no hace falta tocar nada: no se repite.

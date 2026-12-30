@@ -484,7 +484,8 @@ class Calendario(unittest.TestCase):
 
     def test_las_que_dicen_un_dia_salen_ese_dia(self):
         semana = {"un-martes": "martes", "la-lavadora": "domingo", "falta-uno": "lunes", "el-lunes-vuelvo": "lunes",
-                  "se-busca": "lunes", "todo-lo-que-dijo": "lunes", "no-estaban": "lunes"}
+                  "se-busca": "lunes", "todo-lo-que-dijo": "lunes", "no-estaban": "lunes",
+                  "catorce": "martes", "la-quitas": "martes"}
         fecha = {"seis-de-enero": "2027-01-06", "hoy-hay-clase": "2027-01-20", "que-viernes": "2027-01", "sois-siete": "2027-01-24",
                  "lo-del-mes": "2027-02", "siete-sergios": "2027-02", "soy-yo": "2027-03-08", "papa-quiero": "2027-03-19"}
         for p in self.saldra:
@@ -495,7 +496,7 @@ class Calendario(unittest.TestCase):
 
     def test_lo_que_caduca_no_da_vueltas(self):
         caducan = {"seis-de-enero", "hoy-hay-clase", "que-viernes", "sois-siete", "vendo-kimono", "lo-del-mes", "la-chancla",
-                   "siete-sergios", "soy-yo", "papa-quiero", "agosto"}
+                   "siete-sergios", "soy-yo", "papa-quiero", "agosto", "abril"}
         self.assertEqual(caducan & {p["id"] for p in self.ciclo["publicaciones"]}, set())
 
 
