@@ -44,7 +44,7 @@ REGISTRO = AQUI / "registro.json"
 MADRID = ZoneInfo("Europe/Madrid")
 DIAS_ES = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 HISTORIAS_DURANTE = timedelta(hours=3)  # pasado ese rato ya no es la hora buena: las que falten se dejan
-OTRA_VUELTA = timedelta(days=20)  # un texto que salio antes es de la vuelta anterior del ciclo, que dura siete semanas
+OTRA_VUELTA = timedelta(days=20)  # un texto que salio antes es de la vuelta anterior del ciclo, que dura ocho semanas
 SOLO_PRUEBA = False  # lo enciende --prueba
 
 

@@ -6,9 +6,9 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 > entera **en historias**, justo detrás. La primera serie (53 publicaciones) terminó el 27 de noviembre de 2026.
 >
 > Ahora va la campaña **«Falta uno»**: desde el 30 de diciembre de 2026 hasta el 22 de febrero de 2027, cada una en su día
-> (`calendario.json`). Desde el 23 de febrero, **la rueda** (`ciclo.json`): 49 publicaciones que dan vueltas en el mismo
-> orden. Son siete semanas justas, así que cada una cae siempre en el mismo día de la semana. Tres más tienen su fecha,
-> y ese día mandan sobre la rueda: 8 de marzo, 19 de marzo y 14 de junio.
+> (`calendario.json`). Desde el 23 de febrero, **la rueda** (`ciclo.json`): 56 publicaciones que dan vueltas en el mismo
+> orden. Son ocho semanas justas, así que cada una cae siempre en el mismo día de la semana. Dos más tienen su fecha,
+> y ese día mandan sobre la rueda: 8 y 19 de marzo.
 >
 > **Los cinco vídeos están parados** desde el 29 de diciembre de 2026 y ya no están en el calendario; los ficheros siguen en
 > `mp4/`. El de las ratas, `mp4/video-ratas.mp4`, es aquí una versión anterior: la buena es

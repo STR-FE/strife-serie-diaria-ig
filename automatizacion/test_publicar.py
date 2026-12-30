@@ -495,8 +495,8 @@ class Calendario(unittest.TestCase):
                 self.assertTrue(p["fecha"].startswith(fecha.get(pieza, "20")), p["fecha"])
 
     def test_lo_que_caduca_no_da_vueltas(self):
-        caducan = {"seis-de-enero", "hoy-hay-clase", "que-viernes", "sois-siete", "vendo-kimono", "lo-del-mes", "la-chancla",
-                   "siete-sergios", "soy-yo", "papa-quiero", "agosto", "abril"}
+        caducan = {"seis-de-enero", "hoy-hay-clase", "que-viernes", "sois-siete", "lo-del-mes",
+                   "siete-sergios", "soy-yo", "papa-quiero"}
         self.assertEqual(caducan & {p["id"] for p in self.ciclo["publicaciones"]}, set())
 
 

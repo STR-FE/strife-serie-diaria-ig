@@ -861,6 +861,137 @@
         "historias/no-estaban/04.jpg"
       ],
       "caption": "Dijo que volvía el lunes. Tardó unos cuantos. Alguien le escribió y, sin avisar, un día había unas zapatillas más en la puerta.\n\nEscríbele tú también al tuyo. STRIFE te avisa y te deja el mensaje escrito.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#bjjespaña #gimnasios #artesmarciales"
+    },
+    {
+      "id": "la-quitas",
+      "hora": "21:00",
+      "audiencia": "centro",
+      "tipo": "carrusel",
+      "archivos": [
+        "jpg/la-quitas/01.jpg",
+        "jpg/la-quitas/02.jpg",
+        "jpg/la-quitas/03.jpg"
+      ],
+      "historias": [
+        "historias/la-quitas/01.jpg",
+        "historias/la-quitas/02.jpg",
+        "historias/la-quitas/03.jpg"
+      ],
+      "caption": "Hay clases que no salen a cuenta y clases que no se tocan.\n\nEn el ordenador ves cuánto se llena cada una. Luego decide como has decidido siempre. ¿Quién es tu Carmen?\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#gimnasios #boxeo #artesmarciales"
+    },
+    {
+      "id": "este-techo",
+      "hora": "21:00",
+      "audiencia": "alumno",
+      "tipo": "carrusel",
+      "archivos": [
+        "jpg/este-techo/01.jpg",
+        "jpg/este-techo/02.jpg",
+        "jpg/este-techo/03.jpg",
+        "jpg/este-techo/04.jpg",
+        "jpg/este-techo/05.jpg",
+        "jpg/este-techo/06.jpg"
+      ],
+      "historias": [
+        "historias/este-techo/01.jpg",
+        "historias/este-techo/02.jpg",
+        "historias/este-techo/03.jpg",
+        "historias/este-techo/04.jpg",
+        "historias/este-techo/05.jpg",
+        "historias/este-techo/06.jpg"
+      ],
+      "caption": "Desde abajo no se ve ningún reloj.\n\nEl de STRIFE canta el tres, dos, uno y dice «descanso», para que se entere hasta quien tiene la cara tapada. Mándaselo a quien siempre cae encima.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #grappling #jiujitsuespaña"
+    },
+    {
+      "id": "la-chancla",
+      "hora": "21:00",
+      "audiencia": "centro",
+      "tipo": "carrusel",
+      "archivos": [
+        "jpg/la-chancla/01.jpg",
+        "jpg/la-chancla/02.jpg",
+        "jpg/la-chancla/03.jpg"
+      ],
+      "historias": [
+        "historias/la-chancla/01.jpg",
+        "historias/la-chancla/02.jpg",
+        "historias/la-chancla/03.jpg"
+      ],
+      "caption": "¿Qué es lo más raro que se ha dejado alguien en tu gimnasio?\n\nLo pones una vez en el tablón y lo ven todos al abrir la app.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#bjjespaña #artesmarciales #gimnasios"
+    },
+    {
+      "id": "abril",
+      "hora": "21:00",
+      "audiencia": "centro",
+      "tipo": "carrusel",
+      "archivos": [
+        "jpg/abril/01.jpg",
+        "jpg/abril/02.jpg",
+        "jpg/abril/03.jpg",
+        "jpg/abril/04.jpg",
+        "jpg/abril/05.jpg"
+      ],
+      "historias": [
+        "historias/abril/01.jpg",
+        "historias/abril/02.jpg",
+        "historias/abril/03.jpg",
+        "historias/abril/04.jpg",
+        "historias/abril/05.jpg"
+      ],
+      "caption": "Cuando alguien paga julio, nadie se acuerda de junio.\n\nSTRIFE ve el hueco y te lo pone delante: lo reclamas, lo apuntas o lo dejas pasar. Mientras no lo reclames, el alumno no ve nada. ¿Lo habías pillado?\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#gimnasios #bjjespaña #boxeo"
+    },
+    {
+      "id": "un-dedo",
+      "hora": "18:00",
+      "audiencia": "alumno",
+      "tipo": "carrusel",
+      "archivos": [
+        "jpg/un-dedo/01.jpg",
+        "jpg/un-dedo/02.jpg",
+        "jpg/un-dedo/03.jpg",
+        "jpg/un-dedo/04.jpg"
+      ],
+      "historias": [
+        "historias/un-dedo/01.jpg",
+        "historias/un-dedo/02.jpg",
+        "historias/un-dedo/03.jpg",
+        "historias/un-dedo/04.jpg"
+      ],
+      "caption": "El que agarra kimonos y tiene los diez dedos bien, que levante la mano. Si puede.\n\nMándaselo a quien gasta más esparadrapo que champú.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #grappling #jiujitsuespaña"
+    },
+    {
+      "id": "agosto",
+      "hora": "19:00",
+      "audiencia": "centro",
+      "tipo": "carrusel",
+      "archivos": [
+        "jpg/agosto/01.jpg",
+        "jpg/agosto/02.jpg",
+        "jpg/agosto/03.jpg"
+      ],
+      "historias": [
+        "historias/agosto/01.jpg",
+        "historias/agosto/02.jpg",
+        "historias/agosto/03.jpg"
+      ],
+      "caption": "¿Cerráis en agosto?\n\nLo que entra, lo que sale y lo que queda en el gimnasio, mes a mes. Para que agosto no te pille en agosto.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#gimnasios #artesmarciales #bjjespaña"
+    },
+    {
+      "id": "vendo-kimono",
+      "hora": "21:00",
+      "audiencia": "centro",
+      "tipo": "carrusel",
+      "archivos": [
+        "jpg/vendo-kimono/01.jpg",
+        "jpg/vendo-kimono/02.jpg",
+        "jpg/vendo-kimono/03.jpg"
+      ],
+      "historias": [
+        "historias/vendo-kimono/01.jpg",
+        "historias/vendo-kimono/02.jpg",
+        "historias/vendo-kimono/03.jpg"
+      ],
+      "caption": "Cuando ves el kimono en venta, suele ser tarde.\n\nAntes de venderlo empezó a venir menos. De eso te avisa STRIFE.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#judo #jiujitsuespaña #dojo"
     }
   ]
 }
