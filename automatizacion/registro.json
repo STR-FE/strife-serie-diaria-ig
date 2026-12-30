@@ -780,5 +780,18 @@
     ],
     "post_id": "18207072982376476",
     "publicado_en": "2026-11-27T20:31:43+00:00"
+  },
+  "la-rodilla": {
+    "fecha_programada": "2026-12-30",
+    "archivos": [
+      "jpg/la-rodilla/01.jpg",
+      "jpg/la-rodilla/02.jpg"
+    ],
+    "post_id": "18653461918016866",
+    "publicado_en": "2026-12-30T15:31:09+00:00",
+    "historias": [
+      "18109760699639425",
+      "18053724410684624"
+    ]
   }
 }
