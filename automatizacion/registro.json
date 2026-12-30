@@ -812,5 +812,18 @@
       "17964952635053597",
       "18227211982355305"
     ]
+  },
+  "ultima-libreta": {
+    "fecha_programada": "2026-12-30",
+    "archivos": [
+      "jpg/ultima-libreta/01.jpg",
+      "jpg/ultima-libreta/02.jpg"
+    ],
+    "post_id": "18159146050550325",
+    "publicado_en": "2026-12-30T20:01:18+00:00",
+    "historias": [
+      "18108920435648026",
+      "18137163898685233"
+    ]
   }
 }
