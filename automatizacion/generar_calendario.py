@@ -129,7 +129,7 @@ def construir(inicio, piezas):
 def leer_campana(ya):
     """Las publicaciones de la campaña, por fecha y numeradas a continuación de las `ya` que hay."""
     posts = []
-    for i, c in enumerate(sorted(json.loads(CAMPANA.read_text(encoding="utf-8")), key=lambda c: c["fecha"])):
+    for i, c in enumerate(sorted(json.loads(CAMPANA.read_text(encoding="utf-8")), key=lambda c: (c["fecha"], c["hora"]))):
         p = {"id": c["id"], "orden": ya + i + 1, "fecha": c["fecha"],
              "dia_semana": DIAS_ES[date.fromisoformat(c["fecha"]).weekday()], "hora": c["hora"],
              "audiencia": c["audiencia"], "tipo": c["tipo"], "archivos": c["archivos"]}
@@ -162,7 +162,7 @@ def validar(posts, piezas, ficheros, ciclo=()):
     ids = [p["id"] for p in posts]
     if len(set(ids)) != len(ids):
         errores.append("hay ids repetidos")
-    fechas = [p["fecha"] for p in posts]
+    fechas = [f"{p['fecha']} {p['hora']}" for p in posts]
     for f in sorted({f for f in fechas if fechas.count(f) > 1}):
         errores.append(f"hay más de una publicación el {f}")
     for pid in sorted(set(piezas) - set(ids)):

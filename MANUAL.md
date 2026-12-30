@@ -5,6 +5,9 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 > **▶ EN MARCHA.** Publica solo y de verdad, **una al día, sin huecos y sin fin**, y cada publicación sale también
 > entera **en historias**, justo detrás. La primera serie (53 publicaciones) terminó el 27 de noviembre de 2026.
 >
+> El 30 y el 31 de diciembre de 2026 son una **prueba piloto**, con tres publicaciones al día para compararlas. La campaña a una
+> al día empieza el 1 de enero.
+>
 > Ahora va la campaña **«Falta uno»**: desde el 30 de diciembre de 2026 hasta el 22 de febrero de 2027, cada una en su día
 > (`calendario.json`). Desde el 23 de febrero, **la rueda** (`ciclo.json`): 56 publicaciones que dan vueltas en el mismo
 > orden. Son ocho semanas justas, así que cada una cae siempre en el mismo día de la semana. Dos más tienen su fecha,

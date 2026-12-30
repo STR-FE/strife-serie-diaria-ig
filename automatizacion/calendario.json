@@ -1052,8 +1052,50 @@
     "caption": "Solo lo que importa: tu cuota, tus clases, tus ascensos y tus pedidos. Y tú eliges qué te avisa.\n\n#bjj #jiujitsu #bjjespaña #artesmarciales #mma"
   },
   {
-    "id": "ultima-libreta",
+    "id": "la-rodilla",
     "orden": 54,
+    "fecha": "2026-12-30",
+    "dia_semana": "miercoles",
+    "hora": "16:30",
+    "audiencia": "alumno",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/la-rodilla/01.jpg",
+      "jpg/la-rodilla/02.jpg"
+    ],
+    "historias": [
+      "historias/la-rodilla/01.jpg",
+      "historias/la-rodilla/02.jpg"
+    ],
+    "caption": "Hay rodillas que solo duelen cuando vienen dos marrones.\n\nSi tu gimnasio lo tiene puesto, ves los cinturones de la clase antes de ir. Úsalo con honradez. Mándaselo a quien ya ha mirado.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #jiujitsuespaña #grappling"
+  },
+  {
+    "id": "la-saben-seis",
+    "orden": 55,
+    "fecha": "2026-12-30",
+    "dia_semana": "miercoles",
+    "hora": "18:45",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/la-saben-seis/01.jpg",
+      "jpg/la-saben-seis/02.jpg",
+      "jpg/la-saben-seis/03.jpg",
+      "jpg/la-saben-seis/04.jpg",
+      "jpg/la-saben-seis/05.jpg"
+    ],
+    "historias": [
+      "historias/la-saben-seis/01.jpg",
+      "historias/la-saben-seis/02.jpg",
+      "historias/la-saben-seis/03.jpg",
+      "historias/la-saben-seis/04.jpg",
+      "historias/la-saben-seis/05.jpg"
+    ],
+    "caption": "¿Cuánta gente sabe la contraseña de tu gimnasio? Cuéntalos despacio.\n\nEn STRIFE no hay una para todos: cada entrenador entra con la suya, pasa su lista y ve lo que tú le dejes. Y queda apuntado quién dio cada permiso.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#gimnasios #mma #artesmarciales"
+  },
+  {
+    "id": "ultima-libreta",
+    "orden": 56,
     "fecha": "2026-12-30",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1071,7 +1113,7 @@
   },
   {
     "id": "vino-una",
-    "orden": 55,
+    "orden": 57,
     "fecha": "2026-12-31",
     "dia_semana": "jueves",
     "hora": "12:00",
@@ -1090,8 +1132,54 @@
     "caption": "Por los que han dado clase para uno con las mismas ganas que para veinte.\n\nSaberlo antes también ayuda: en STRIFE ves quién ha dicho que viene.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#boxeo #clubdeboxeo #artesmarciales"
   },
   {
+    "id": "corta-pan",
+    "orden": 58,
+    "fecha": "2026-12-31",
+    "dia_semana": "jueves",
+    "hora": "15:00",
+    "audiencia": "alumno",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/corta-pan/01.jpg",
+      "jpg/corta-pan/02.jpg",
+      "jpg/corta-pan/03.jpg",
+      "jpg/corta-pan/04.jpg"
+    ],
+    "historias": [
+      "historias/corta-pan/01.jpg",
+      "historias/corta-pan/02.jpg",
+      "historias/corta-pan/03.jpg",
+      "historias/corta-pan/04.jpg"
+    ],
+    "caption": "¿Cuál es la técnica más difícil de explicar en una comida familiar? Empezamos nosotros: mano de vaca.\n\nEstán todas en la app, con esos nombres. Mándaselo a tu madre, que se quede tranquila.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #jiujitsuespaña #grappling"
+  },
+  {
+    "id": "la-ultima",
+    "orden": 59,
+    "fecha": "2026-12-31",
+    "dia_semana": "jueves",
+    "hora": "18:00",
+    "audiencia": "alumno",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/la-ultima/01.jpg",
+      "jpg/la-ultima/02.jpg",
+      "jpg/la-ultima/03.jpg",
+      "jpg/la-ultima/04.jpg",
+      "jpg/la-ultima/05.jpg"
+    ],
+    "historias": [
+      "historias/la-ultima/01.jpg",
+      "historias/la-ultima/02.jpg",
+      "historias/la-ultima/03.jpg",
+      "historias/la-ultima/04.jpg",
+      "historias/la-ultima/05.jpg"
+    ],
+    "caption": "¿Cuál es el récord de «últimas» de tu profe en una noche?\n\nEl reloj de STRIFE le dice a qué hora acaba antes de empezar. Que haga caso es otra cosa. Mándaselo cuando salgas, si sales.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #judo #grappling"
+  },
+  {
     "id": "en-forma",
-    "orden": 56,
+    "orden": 60,
     "fecha": "2027-01-01",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1109,7 +1197,7 @@
   },
   {
     "id": "tiene-llaves",
-    "orden": 57,
+    "orden": 61,
     "fecha": "2027-01-02",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1128,30 +1216,28 @@
     "caption": "Móvil con teclas y cinturón negro. Paco no se va a bajar ninguna app, y no pasa nada.\n\nLe haces una ficha con su nombre y le pasas lista como a todos.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#cinturonnegro #judo #artesmarciales"
   },
   {
-    "id": "corta-pan",
-    "orden": 58,
+    "id": "es-blanco",
+    "orden": 62,
     "fecha": "2027-01-03",
     "dia_semana": "domingo",
     "hora": "19:00",
     "audiencia": "alumno",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/corta-pan/01.jpg",
-      "jpg/corta-pan/02.jpg",
-      "jpg/corta-pan/03.jpg",
-      "jpg/corta-pan/04.jpg"
+      "jpg/es-blanco/01.jpg",
+      "jpg/es-blanco/02.jpg",
+      "jpg/es-blanco/03.jpg"
     ],
     "historias": [
-      "historias/corta-pan/01.jpg",
-      "historias/corta-pan/02.jpg",
-      "historias/corta-pan/03.jpg",
-      "historias/corta-pan/04.jpg"
+      "historias/es-blanco/01.jpg",
+      "historias/es-blanco/02.jpg",
+      "historias/es-blanco/03.jpg"
     ],
-    "caption": "¿Cuál es la técnica más difícil de explicar en una comida familiar? Empezamos nosotros: mano de vaca.\n\nEstán todas en la app, con esos nombres. Mándaselo a tu madre, que se quede tranquila.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #jiujitsuespaña #grappling"
+    "caption": "Hay dos formas de saber si el nuevo viene de judo: preguntarle o agarrarle la solapa.\n\nEn STRIFE cada uno elige qué cinturón enseña. Él ha elegido el blanco. Mándaselo a quien no preguntó.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#judo #bjjespaña #jiujitsuespaña #grappling"
   },
   {
     "id": "primer-dia",
-    "orden": 59,
+    "orden": 63,
     "fecha": "2027-01-04",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1171,7 +1257,7 @@
   },
   {
     "id": "la-nevera",
-    "orden": 60,
+    "orden": 64,
     "fecha": "2027-01-05",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1191,7 +1277,7 @@
   },
   {
     "id": "seis-de-enero",
-    "orden": 61,
+    "orden": 65,
     "fecha": "2027-01-06",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1212,32 +1298,30 @@
     "caption": "Enero se llena solo. Febrero, no.\n\nSTRIFE compara a cada alumno con su propio ritmo y te avisa cuando empieza a venir menos. El mensaje lo mandas tú.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#boxeo #clubdeboxeo #gimnasios"
   },
   {
-    "id": "la-ultima",
-    "orden": 62,
+    "id": "segunda",
+    "orden": 66,
     "fecha": "2027-01-07",
     "dia_semana": "jueves",
     "hora": "21:00",
     "audiencia": "alumno",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/la-ultima/01.jpg",
-      "jpg/la-ultima/02.jpg",
-      "jpg/la-ultima/03.jpg",
-      "jpg/la-ultima/04.jpg",
-      "jpg/la-ultima/05.jpg"
+      "jpg/segunda/01.jpg",
+      "jpg/segunda/02.jpg",
+      "jpg/segunda/03.jpg",
+      "jpg/segunda/04.jpg"
     ],
     "historias": [
-      "historias/la-ultima/01.jpg",
-      "historias/la-ultima/02.jpg",
-      "historias/la-ultima/03.jpg",
-      "historias/la-ultima/04.jpg",
-      "historias/la-ultima/05.jpg"
+      "historias/segunda/01.jpg",
+      "historias/segunda/02.jpg",
+      "historias/segunda/03.jpg",
+      "historias/segunda/04.jpg"
     ],
-    "caption": "¿Cuál es el récord de «últimas» de tu profe en una noche?\n\nEl reloj de STRIFE le dice a qué hora acaba antes de empezar. Que haga caso es otra cosa. Mándaselo cuando salgas, si sales.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #judo #grappling"
+    "caption": "Todo el mundo tiene una medalla que no explica del todo, y una madre que le quita el polvo.\n\nEn STRIFE los parches se llaman Gallo de la sala, Reloj suizo o Cazagigantes, y eliges los seis que se ven primero. Mándaselo a quien quedó segunda de dos.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#judo #karate #jiujitsufemenino"
   },
   {
     "id": "campeon",
-    "orden": 63,
+    "orden": 67,
     "fecha": "2027-01-08",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1257,7 +1341,7 @@
   },
   {
     "id": "esparadrapo",
-    "orden": 64,
+    "orden": 68,
     "fecha": "2027-01-09",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1275,7 +1359,7 @@
   },
   {
     "id": "y-pablo",
-    "orden": 65,
+    "orden": 69,
     "fecha": "2027-01-10",
     "dia_semana": "domingo",
     "hora": "19:00",
@@ -1295,7 +1379,7 @@
   },
   {
     "id": "falta-uno",
-    "orden": 66,
+    "orden": 70,
     "fecha": "2027-01-11",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1317,7 +1401,7 @@
   },
   {
     "id": "catorce",
-    "orden": 67,
+    "orden": 71,
     "fecha": "2027-01-12",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1339,7 +1423,7 @@
   },
   {
     "id": "llorando",
-    "orden": 68,
+    "orden": 72,
     "fecha": "2027-01-13",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1365,7 +1449,7 @@
   },
   {
     "id": "estrangularte",
-    "orden": 69,
+    "orden": 73,
     "fecha": "2027-01-14",
     "dia_semana": "jueves",
     "hora": "21:00",
@@ -1385,7 +1469,7 @@
   },
   {
     "id": "hoy-vamos-suave",
-    "orden": 70,
+    "orden": 74,
     "fecha": "2027-01-15",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1403,7 +1487,7 @@
   },
   {
     "id": "tu-no",
-    "orden": 71,
+    "orden": 75,
     "fecha": "2027-01-16",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1423,7 +1507,7 @@
   },
   {
     "id": "por-tu-culpa",
-    "orden": 72,
+    "orden": 76,
     "fecha": "2027-01-17",
     "dia_semana": "domingo",
     "hora": "19:00",
@@ -1447,7 +1531,7 @@
   },
   {
     "id": "el-lunes-vuelvo",
-    "orden": 73,
+    "orden": 77,
     "fecha": "2027-01-18",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1467,7 +1551,7 @@
   },
   {
     "id": "un-martes",
-    "orden": 74,
+    "orden": 78,
     "fecha": "2027-01-19",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1485,7 +1569,7 @@
   },
   {
     "id": "hoy-hay-clase",
-    "orden": 75,
+    "orden": 79,
     "fecha": "2027-01-20",
     "dia_semana": "miercoles",
     "hora": "12:00",
@@ -1505,7 +1589,7 @@
   },
   {
     "id": "sales-de-trabajar",
-    "orden": 76,
+    "orden": 80,
     "fecha": "2027-01-21",
     "dia_semana": "jueves",
     "hora": "21:00",
@@ -1525,7 +1609,7 @@
   },
   {
     "id": "que-viernes",
-    "orden": 77,
+    "orden": 81,
     "fecha": "2027-01-22",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1544,105 +1628,11 @@
     "caption": "Enero tiene cinco viernes. No es por meter presión.\n\nQuién te debe la cuota y cuánto, en una lista.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#gimnasios #bjjespaña #boxeo"
   },
   {
-    "id": "cuando-me-toca",
-    "orden": 78,
+    "id": "son-50",
+    "orden": 82,
     "fecha": "2027-01-23",
     "dia_semana": "sabado",
     "hora": "18:00",
-    "audiencia": "alumno",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/cuando-me-toca/01.jpg",
-      "jpg/cuando-me-toca/02.jpg"
-    ],
-    "historias": [
-      "historias/cuando-me-toca/01.jpg",
-      "historias/cuando-me-toca/02.jpg"
-    ],
-    "caption": "Regla número uno del cinturón: no se pregunta.\n\nMándaselo a quien pregunta todos los meses.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#judo #karate #bjjespaña"
-  },
-  {
-    "id": "sois-siete",
-    "orden": 79,
-    "fecha": "2027-01-24",
-    "dia_semana": "domingo",
-    "hora": "19:00",
-    "audiencia": "alumno",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/sois-siete/01.jpg",
-      "jpg/sois-siete/02.jpg"
-    ],
-    "historias": [
-      "historias/sois-siete/01.jpg",
-      "historias/sois-siete/02.jpg"
-    ],
-    "caption": "Al que sobra le toca con el profe. Suerte.\n\nMándaselo a quien ya ha dicho que mañana no viene.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #judo #grappling"
-  },
-  {
-    "id": "se-busca",
-    "orden": 80,
-    "fecha": "2027-01-25",
-    "dia_semana": "lunes",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/se-busca/01.jpg",
-      "jpg/se-busca/02.jpg",
-      "jpg/se-busca/03.jpg"
-    ],
-    "historias": [
-      "historias/se-busca/01.jpg",
-      "historias/se-busca/02.jpg",
-      "historias/se-busca/03.jpg"
-    ],
-    "caption": "Si ves a Marcos, dile que el tatami sigue donde lo dejó.\n\nAntes de pegar carteles: STRIFE te avisa cuando un alumno viene menos de lo que solía.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#artesmarciales #gimnasios #boxeo"
-  },
-  {
-    "id": "la-rodilla",
-    "orden": 81,
-    "fecha": "2027-01-26",
-    "dia_semana": "martes",
-    "hora": "21:00",
-    "audiencia": "alumno",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/la-rodilla/01.jpg",
-      "jpg/la-rodilla/02.jpg"
-    ],
-    "historias": [
-      "historias/la-rodilla/01.jpg",
-      "historias/la-rodilla/02.jpg"
-    ],
-    "caption": "Hay rodillas que solo duelen cuando vienen dos marrones.\n\nSi tu gimnasio lo tiene puesto, ves los cinturones de la clase antes de ir. Úsalo con honradez. Mándaselo a quien ya ha mirado.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #jiujitsuespaña #grappling"
-  },
-  {
-    "id": "vendo-kimono",
-    "orden": 82,
-    "fecha": "2027-01-27",
-    "dia_semana": "miercoles",
-    "hora": "21:00",
-    "audiencia": "centro",
-    "tipo": "carrusel",
-    "archivos": [
-      "jpg/vendo-kimono/01.jpg",
-      "jpg/vendo-kimono/02.jpg",
-      "jpg/vendo-kimono/03.jpg"
-    ],
-    "historias": [
-      "historias/vendo-kimono/01.jpg",
-      "historias/vendo-kimono/02.jpg",
-      "historias/vendo-kimono/03.jpg"
-    ],
-    "caption": "Cuando ves el kimono en venta, suele ser tarde.\n\nAntes de venderlo empezó a venir menos. De eso te avisa STRIFE.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#judo #jiujitsuespaña #dojo"
-  },
-  {
-    "id": "son-50",
-    "orden": 83,
-    "fecha": "2027-01-28",
-    "dia_semana": "jueves",
-    "hora": "21:00",
     "audiencia": "centro",
     "tipo": "carrusel",
     "archivos": [
@@ -1666,28 +1656,126 @@
     "caption": "¿Cuántas cuotas distintas tenéis? Las de verdad, no las del cartel.\n\nEn STRIFE cada alumno lleva la suya. Y si alguien paga siempre lo mismo, la app te propone dejársela puesta. El motivo te lo callas.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#gimnasios #clubdeboxeo #artesmarciales"
   },
   {
-    "id": "es-blanco",
+    "id": "sois-siete",
+    "orden": 83,
+    "fecha": "2027-01-24",
+    "dia_semana": "domingo",
+    "hora": "19:00",
+    "audiencia": "alumno",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/sois-siete/01.jpg",
+      "jpg/sois-siete/02.jpg"
+    ],
+    "historias": [
+      "historias/sois-siete/01.jpg",
+      "historias/sois-siete/02.jpg"
+    ],
+    "caption": "Al que sobra le toca con el profe. Suerte.\n\nMándaselo a quien ya ha dicho que mañana no viene.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#bjjespaña #judo #grappling"
+  },
+  {
+    "id": "se-busca",
     "orden": 84,
-    "fecha": "2027-01-29",
-    "dia_semana": "viernes",
+    "fecha": "2027-01-25",
+    "dia_semana": "lunes",
+    "hora": "21:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/se-busca/01.jpg",
+      "jpg/se-busca/02.jpg",
+      "jpg/se-busca/03.jpg"
+    ],
+    "historias": [
+      "historias/se-busca/01.jpg",
+      "historias/se-busca/02.jpg",
+      "historias/se-busca/03.jpg"
+    ],
+    "caption": "Si ves a Marcos, dile que el tatami sigue donde lo dejó.\n\nAntes de pegar carteles: STRIFE te avisa cuando un alumno viene menos de lo que solía.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#artesmarciales #gimnasios #boxeo"
+  },
+  {
+    "id": "lo-del-nino",
+    "orden": 85,
+    "fecha": "2027-01-26",
+    "dia_semana": "martes",
+    "hora": "21:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/lo-del-nino/01.jpg",
+      "jpg/lo-del-nino/02.jpg",
+      "jpg/lo-del-nino/03.jpg",
+      "jpg/lo-del-nino/04.jpg"
+    ],
+    "historias": [
+      "historias/lo-del-nino/01.jpg",
+      "historias/lo-del-nino/02.jpg",
+      "historias/lo-del-nino/03.jpg",
+      "historias/lo-del-nino/04.jpg"
+    ],
+    "caption": "Tres sobres, ningún nombre y tú haciendo de detective.\n\nEn STRIFE cada menor puede tener puesto quién paga por él, y un solo cobro se reparte entre los hermanos. ¿Qué es lo más raro que te han escrito en uno?\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#karate #judo #gimnasios"
+  },
+  {
+    "id": "vendo-kimono",
+    "orden": 86,
+    "fecha": "2027-01-27",
+    "dia_semana": "miercoles",
+    "hora": "21:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/vendo-kimono/01.jpg",
+      "jpg/vendo-kimono/02.jpg",
+      "jpg/vendo-kimono/03.jpg"
+    ],
+    "historias": [
+      "historias/vendo-kimono/01.jpg",
+      "historias/vendo-kimono/02.jpg",
+      "historias/vendo-kimono/03.jpg"
+    ],
+    "caption": "Cuando ves el kimono en venta, suele ser tarde.\n\nAntes de venderlo empezó a venir menos. De eso te avisa STRIFE.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#judo #jiujitsuespaña #dojo"
+  },
+  {
+    "id": "cuando-me-toca",
+    "orden": 87,
+    "fecha": "2027-01-28",
+    "dia_semana": "jueves",
     "hora": "21:00",
     "audiencia": "alumno",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/es-blanco/01.jpg",
-      "jpg/es-blanco/02.jpg",
-      "jpg/es-blanco/03.jpg"
+      "jpg/cuando-me-toca/01.jpg",
+      "jpg/cuando-me-toca/02.jpg"
     ],
     "historias": [
-      "historias/es-blanco/01.jpg",
-      "historias/es-blanco/02.jpg",
-      "historias/es-blanco/03.jpg"
+      "historias/cuando-me-toca/01.jpg",
+      "historias/cuando-me-toca/02.jpg"
     ],
-    "caption": "Hay dos formas de saber si el nuevo viene de judo: preguntarle o agarrarle la solapa.\n\nEn STRIFE cada uno elige qué cinturón enseña. Él ha elegido el blanco. Mándaselo a quien no preguntó.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#judo #bjjespaña #jiujitsuespaña #grappling"
+    "caption": "Regla número uno del cinturón: no se pregunta.\n\nMándaselo a quien pregunta todos los meses.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#judo #karate #bjjespaña"
+  },
+  {
+    "id": "sin-pagar",
+    "orden": 88,
+    "fecha": "2027-01-29",
+    "dia_semana": "viernes",
+    "hora": "21:00",
+    "audiencia": "centro",
+    "tipo": "carrusel",
+    "archivos": [
+      "jpg/sin-pagar/01.jpg",
+      "jpg/sin-pagar/02.jpg",
+      "jpg/sin-pagar/03.jpg"
+    ],
+    "historias": [
+      "historias/sin-pagar/01.jpg",
+      "historias/sin-pagar/02.jpg",
+      "historias/sin-pagar/03.jpg"
+    ],
+    "caption": "Todos los gimnasios tienen a alguien que no paga y sin quien no abrirían.\n\nEn STRIFE no le sale cuota y queda apuntado por qué, para que lo sepa también quien lleve las cuentas después de ti. Dale las gracias hoy, que es gratis.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#gimnasios #clubdeboxeo #artesmarciales"
   },
   {
     "id": "mas-o-menos",
-    "orden": 85,
+    "orden": 89,
     "fecha": "2027-01-30",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1707,7 +1795,7 @@
   },
   {
     "id": "la-lavadora",
-    "orden": 86,
+    "orden": 90,
     "fecha": "2027-01-31",
     "dia_semana": "domingo",
     "hora": "19:00",
@@ -1725,7 +1813,7 @@
   },
   {
     "id": "todo-lo-que-dijo",
-    "orden": 87,
+    "orden": 91,
     "fecha": "2027-02-01",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1745,7 +1833,7 @@
   },
   {
     "id": "tu-profe",
-    "orden": 88,
+    "orden": 92,
     "fecha": "2027-02-02",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1763,7 +1851,7 @@
   },
   {
     "id": "lo-del-mes",
-    "orden": 89,
+    "orden": 93,
     "fecha": "2027-02-03",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1783,7 +1871,7 @@
   },
   {
     "id": "en-la-cabeza",
-    "orden": 90,
+    "orden": 94,
     "fecha": "2027-02-04",
     "dia_semana": "jueves",
     "hora": "21:00",
@@ -1803,7 +1891,7 @@
   },
   {
     "id": "la-chancla",
-    "orden": 91,
+    "orden": 95,
     "fecha": "2027-02-05",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1822,30 +1910,28 @@
     "caption": "¿Qué es lo más raro que se ha dejado alguien en tu gimnasio?\n\nLo pones una vez en el tablón y lo ven todos al abrir la app.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#bjjespaña #artesmarciales #gimnasios"
   },
   {
-    "id": "segunda",
-    "orden": 92,
+    "id": "la-votacion",
+    "orden": 96,
     "fecha": "2027-02-06",
     "dia_semana": "sabado",
     "hora": "18:00",
-    "audiencia": "alumno",
+    "audiencia": "centro",
     "tipo": "carrusel",
     "archivos": [
-      "jpg/segunda/01.jpg",
-      "jpg/segunda/02.jpg",
-      "jpg/segunda/03.jpg",
-      "jpg/segunda/04.jpg"
+      "jpg/la-votacion/01.jpg",
+      "jpg/la-votacion/02.jpg",
+      "jpg/la-votacion/03.jpg"
     ],
     "historias": [
-      "historias/segunda/01.jpg",
-      "historias/segunda/02.jpg",
-      "historias/segunda/03.jpg",
-      "historias/segunda/04.jpg"
+      "historias/la-votacion/01.jpg",
+      "historias/la-votacion/02.jpg",
+      "historias/la-votacion/03.jpg"
     ],
-    "caption": "Todo el mundo tiene una medalla que no explica del todo, y una madre que le quita el polvo.\n\nEn STRIFE los parches se llaman Gallo de la sala, Reloj suizo o Cazagigantes, y eliges los seis que se ven primero. Mándaselo a quien quedó segunda de dos.\n\nSTRIFE es la app para gimnasios de artes marciales. Para los alumnos es gratis, en App Store y Google Play.\nMás en getstrife.com\n\n#judo #karate #jiujitsufemenino"
+    "caption": "¿Qué color ganaría en tu gimnasio si votaran los pequeños?\n\nLos colores del centro se eligen en Ajustes y cambian para todos. El rosa cuqui está. El dinosaurio, no. Lo sentimos, Hugo.\n\nSTRIFE es la app para llevar tu gimnasio de artes marciales. Está en App Store y Google Play, y la web es getstrife.com\n\nHasta 35 alumnos, gratis. Con más, siempre 14,99 € al mes.\nEscríbenos cuántos sois y te lo activamos.\n\n#boxeo #gimnasios #karateinfantil"
   },
   {
     "id": "leo-judo",
-    "orden": 93,
+    "orden": 97,
     "fecha": "2027-02-07",
     "dia_semana": "domingo",
     "hora": "19:00",
@@ -1863,7 +1949,7 @@
   },
   {
     "id": "no-estaban",
-    "orden": 94,
+    "orden": 98,
     "fecha": "2027-02-08",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -1885,7 +1971,7 @@
   },
   {
     "id": "la-quitas",
-    "orden": 95,
+    "orden": 99,
     "fecha": "2027-02-09",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -1905,7 +1991,7 @@
   },
   {
     "id": "este-techo",
-    "orden": 96,
+    "orden": 100,
     "fecha": "2027-02-10",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -1931,7 +2017,7 @@
   },
   {
     "id": "el-boli",
-    "orden": 97,
+    "orden": 101,
     "fecha": "2027-02-11",
     "dia_semana": "jueves",
     "hora": "21:00",
@@ -1951,7 +2037,7 @@
   },
   {
     "id": "siete-sergios",
-    "orden": 98,
+    "orden": 102,
     "fecha": "2027-02-12",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -1971,7 +2057,7 @@
   },
   {
     "id": "a-probar",
-    "orden": 99,
+    "orden": 103,
     "fecha": "2027-02-13",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -1993,7 +2079,7 @@
   },
   {
     "id": "los-perros",
-    "orden": 100,
+    "orden": 104,
     "fecha": "2027-02-14",
     "dia_semana": "domingo",
     "hora": "19:00",
@@ -2013,7 +2099,7 @@
   },
   {
     "id": "tatami-limpio",
-    "orden": 101,
+    "orden": 105,
     "fecha": "2027-02-15",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -2033,7 +2119,7 @@
   },
   {
     "id": "amor-al-excel",
-    "orden": 102,
+    "orden": 106,
     "fecha": "2027-02-16",
     "dia_semana": "martes",
     "hora": "21:00",
@@ -2053,7 +2139,7 @@
   },
   {
     "id": "no-quiero-ir",
-    "orden": 103,
+    "orden": 107,
     "fecha": "2027-02-17",
     "dia_semana": "miercoles",
     "hora": "21:00",
@@ -2071,7 +2157,7 @@
   },
   {
     "id": "siete-guantes",
-    "orden": 104,
+    "orden": 108,
     "fecha": "2027-02-18",
     "dia_semana": "jueves",
     "hora": "21:00",
@@ -2091,7 +2177,7 @@
   },
   {
     "id": "la-tabla-mas-aburrida",
-    "orden": 105,
+    "orden": 109,
     "fecha": "2027-02-19",
     "dia_semana": "viernes",
     "hora": "21:00",
@@ -2108,7 +2194,7 @@
   },
   {
     "id": "en-un-video",
-    "orden": 106,
+    "orden": 110,
     "fecha": "2027-02-20",
     "dia_semana": "sabado",
     "hora": "18:00",
@@ -2126,7 +2212,7 @@
   },
   {
     "id": "abril",
-    "orden": 107,
+    "orden": 111,
     "fecha": "2027-02-21",
     "dia_semana": "domingo",
     "hora": "19:00",
@@ -2150,7 +2236,7 @@
   },
   {
     "id": "papel-higienico",
-    "orden": 108,
+    "orden": 112,
     "fecha": "2027-02-22",
     "dia_semana": "lunes",
     "hora": "21:00",
@@ -2170,7 +2256,7 @@
   },
   {
     "id": "soy-yo",
-    "orden": 109,
+    "orden": 113,
     "fecha": "2027-03-08",
     "dia_semana": "lunes",
     "hora": "12:00",
@@ -2188,7 +2274,7 @@
   },
   {
     "id": "papa-quiero",
-    "orden": 110,
+    "orden": 114,
     "fecha": "2027-03-19",
     "dia_semana": "viernes",
     "hora": "21:00",

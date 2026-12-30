@@ -387,6 +387,9 @@ def medidas(fichero):
     return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
 
 
+PILOTO = ("2026-12-30", "2026-12-31")
+
+
 class Calendario(unittest.TestCase):
     """Lo que queda por publicar en el calendario de verdad."""
 
@@ -405,8 +408,12 @@ class Calendario(unittest.TestCase):
                             + del_ciclo(cls.ciclo, cls.posts, manana, date.fromisoformat(cls.dias[-1])), key=lambda p: p["fecha"])
 
     def test_ids_unicos_y_una_publicacion_al_dia(self):
-        for campo in ("id", "orden", "fecha"):
+        for campo in ("id", "orden"):
             self.assertEqual([k for k, n in Counter(p[campo] for p in self.posts).items() if n > 1], [], campo)
+        # La prueba piloto: tres al dia, a horas distintas. Desde el 1 de enero, una.
+        dias = Counter(p["fecha"] for p in self.posts)
+        self.assertEqual({d: n for d, n in dias.items() if n > 1}, dict.fromkeys(PILOTO, 3))
+        self.assertEqual(len({(p["fecha"], p["hora"]) for p in self.posts}), len(self.posts))
 
     def test_ninguna_fecha_pasada(self):
         ahora = f"{datetime.now(MADRID):%Y-%m-%d %H:%M}"
@@ -459,7 +466,7 @@ class Calendario(unittest.TestCase):
                         self.assertLess((RAIZ / a).stat().st_size, 8 * 2**20)
 
     def test_sale_una_cada_dia_sin_huecos_durante_mas_de_un_ano(self):
-        self.assertEqual([p["fecha"] for p in self.saldra], self.dias)
+        self.assertEqual(sorted({p["fecha"] for p in self.saldra}), self.dias)
 
     def test_ninguna_se_repite_antes_de_cuatro_semanas(self):
         ultima = {}
@@ -478,7 +485,7 @@ class Calendario(unittest.TestCase):
         horas = {}
         for p in self.saldra:
             # Llevan hora propia: dos enseñan clases de esa tarde, y a las 21:00 del 31 de diciembre se está cenando.
-            if p["id"] not in ("hoy-hay-clase", "soy-yo") and p["fecha"] != "2026-12-31":
+            if p["id"] not in ("hoy-hay-clase", "soy-yo") and p["fecha"] not in PILOTO:
                 horas.setdefault(p["dia_semana"], set()).add(p["hora"])
         self.assertEqual({d: len(h) for d, h in horas.items()}, dict.fromkeys(publicar.DIAS_ES, 1))
 
