@@ -10,7 +10,7 @@ imágenes en historias. Cómo pararlo, cambiar algo o renovar el token: [MANUAL.
 | Archivo | Qué hace |
 |---|---|
 | `campana-falta-uno.json` | La campaña, del 30 de diciembre de 2026 al 14 de junio de 2027: fecha, hora, ficheros y texto. |
-| `ciclo.json` | La rueda: desde el 23 de febrero de 2027, 56 publicaciones que se repiten cada ocho semanas. |
+| `ciclo.json` | La rueda: desde el 21 de febrero de 2027, 56 publicaciones que se repiten cada ocho semanas. |
 | `generar_calendario.py` | Junta la serie anterior (`../pies-de-foto.txt`) y la campaña en `calendario.json`, y lo valida. |
 | `calendario.json` | Todo lo que hay que publicar y lo ya publicado. |
 | `publicar.py` | Publica el que toca. `--dry-run` no llama a Instagram; `--prueba --id a,b` crea los contenedores y no publica. |

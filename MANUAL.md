@@ -9,7 +9,7 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 > al día empieza el 1 de enero.
 >
 > Ahora va la campaña **«Falta uno»**: desde el 30 de diciembre de 2026 hasta el 22 de febrero de 2027, cada una en su día
-> (`calendario.json`). Desde el 23 de febrero, **la rueda** (`ciclo.json`): 56 publicaciones que dan vueltas en el mismo
+> (`calendario.json`). Desde el 21 de febrero, **la rueda** (`ciclo.json`): 56 publicaciones que dan vueltas en el mismo
 > orden. Son ocho semanas justas, así que cada una cae siempre en el mismo día de la semana. Dos más tienen su fecha,
 > y ese día mandan sobre la rueda: 8 y 19 de marzo.
 >
@@ -25,7 +25,7 @@ Cómo funciona la publicación automática y qué tocar para cambiar cada cosa.
 - **Las historias:** quita `"historias"` de las publicaciones que no las quieras (`calendario.json` y `ciclo.json`). El post sale igual.
 - **Una publicación:** en `automatizacion/calendario.json`, en `main`, añade `"parada": true,` debajo de su `"id"`.
   Para que salga, cámbiale antes la fecha en `campana-falta-uno.json` si ya ha pasado (en cuanto se quita la marca, una
-  fecha pasada sale al momento), regenera y quita la marca. Desde el 23 de febrero, ese día lo ocupa la rueda.
+  fecha pasada sale al momento), regenera y quita la marca. Desde el 21 de febrero, ese día lo ocupa la rueda.
 - **Una de la rueda:** lo mismo en `ciclo.json`: su día se queda vacío y las demás siguen en el suyo. No la borres de la
   lista: las de detrás se correrían un día, y «La lavadora» dice «hoy es domingo». Se puede cambiar por otra en su sitio.
 - **Una ya publicada** se borra desde Instagram. Aquí no hace falta tocar nada: no se repite.
