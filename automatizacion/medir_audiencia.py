@@ -83,7 +83,7 @@ def momento(texto):
 
 def partes(dato):
     """El desglose de un dato: [(valores de cada clave, cantidad), ...]"""
-    return [(p["dimension_values"], p["value"]) for b in dato["total_value"].get("breakdowns", []) for p in b.get("results", [])]
+    return [(p["dimension_values"], p["value"]) for b in dato.get("total_value", {}).get("breakdowns", []) for p in b.get("results", [])]
 
 
 def valores(insights, nombres):

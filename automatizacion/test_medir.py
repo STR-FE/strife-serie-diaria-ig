@@ -325,5 +325,10 @@ class Guardar(ConInstagram):
             self.ejecutar("--guardar", str(self.fichero), "--ya")
 
 
+class SinDatosTodavia(unittest.TestCase):
+    def test_una_historia_recien_subida_no_tira_la_medicion(self):
+        self.assertEqual(medir.partes({"name": "navigation"}), [])
+
+
 if __name__ == "__main__":
     unittest.main()
